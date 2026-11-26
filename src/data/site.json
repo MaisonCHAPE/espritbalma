@@ -1,0 +1,76 @@
+{
+  "nom": "Esprit Balma",
+  "association": "Association des commerçants du centre-ville de Balma",
+  "signature": "Nos commerces. Notre ville. Notre esprit.",
+  "email": "asso@espritbalma.fr",
+  "url": "https://espritbalma.fr",
+  "reseaux": {
+    "instagram": "",
+    "facebook": "",
+    "linkedin": "",
+    "tiktok": "",
+    "whatsapp": ""
+  },
+  "engagements": [
+    {
+      "titre": "Faire vivre Balma",
+      "texte": "Animer le centre-ville toute l'année, pas seulement à Noël."
+    },
+    {
+      "titre": "Jouer collectif",
+      "texte": "Ce qui profite à un commerce profite à toute la rue."
+    },
+    {
+      "titre": "Privilégier le local",
+      "texte": "Travailler entre nous et avec les producteurs du coin."
+    },
+    {
+      "titre": "Bien accueillir",
+      "texte": "Un sourire, un conseil, un vrai service à chaque visite."
+    },
+    {
+      "titre": "Participer",
+      "texte": "Donner un peu de temps à la vie de l'association."
+    },
+    {
+      "titre": "Être ambassadeur",
+      "texte": "Parler de Balma et de ses commerçants autour de soi."
+    },
+    {
+      "titre": "Partager des infos justes",
+      "texte": "Des horaires à jour, des offres claires, sans promesse creuse."
+    },
+    {
+      "titre": "Construire dans la durée",
+      "texte": "Penser à demain : le centre-ville, c'est un projet long."
+    }
+  ],
+  "formules": [
+    {
+      "nom": "Membre Esprit",
+      "pour": "Pour rejoindre le collectif et être visible.",
+      "inclus": [
+        "Fiche commerce sur espritbalma.fr et dans l'app",
+        "Vitrophanie Esprit Balma pour votre vitrine",
+        "Relais de vos actus sur les réseaux de l'asso",
+        "Accès aux rendez-vous des adhérents"
+      ]
+    },
+    {
+      "nom": "Membre Actif",
+      "pour": "Pour s'impliquer et aller plus loin ensemble.",
+      "inclus": [
+        "Tout Membre Esprit",
+        "Mise en avant prioritaire dans les opérations collectives",
+        "Statistiques de votre fiche (vues, itinéraires, appels)",
+        "Accompagnement digital : fiche Google, réseaux, photos"
+      ]
+    }
+  ],
+  "fonctions": {
+    "fidelite": false,
+    "comptoir": true
+  },
+  "helloasso_url": "",
+  "adresse_siege": ""
+}

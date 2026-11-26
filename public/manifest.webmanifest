@@ -1,0 +1,16 @@
+{
+  "name": "Esprit Balma",
+  "short_name": "Esprit Balma",
+  "description": "Vos commerçants à deux pas. L'association des commerçants du centre-ville de Balma.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F1E6",
+  "theme_color": "#1F4D33",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

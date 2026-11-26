@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const sujet = encodeURIComponent("Adhésion Esprit Balma");
+const corps = encodeURIComponent("Bonjour,\n\nJe souhaite adhérer à Esprit Balma.\n\nCommerce :\nActivité :\nAdresse :\nTéléphone :\nFormule envisagée (Membre Esprit / Membre Actif) :\n\nMerci !");
+---
+<Base title="Adhérer" description="Commerçant du centre-ville de Balma ? Rejoignez Esprit Balma, l'association des commerçants.">
+  <section class="section">
+    <div class="wrap">
+      <p class="hand intro-hand">Commerçant à Balma ?</p>
+      <h1>Rejoignez<br />le collectif.</h1>
+      <p class="lead" style="margin-top:14px">Seul, on se débrouille. Ensemble, on fait venir du monde. Deux formules, selon votre envie de vous impliquer.</p>
+
+      <div class="grid grid-2 formules">
+        {site.formules.map((f, i) => (
+          <article class={`card formule ${i === 1 ? 'actif' : ''}`}>
+            <h2>{f.nom}</h2>
+            <p class="pour">{f.pour}</p>
+            <ul>{f.inclus.map((x) => <li>{x}</li>)}</ul>
+            <p class="cotis">Cotisation annuelle : communiquée par le bureau.</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="photos">
+        <img src="/img/ambiance/commercant-tablier.jpg" alt="Commerçant adhérent en tablier Esprit Balma" width="900" height="1124" loading="lazy" />
+        <img src="/img/ambiance/sac-kraft.jpg" alt="Sac kraft Esprit Balma sur l'avenue des Mimosas" width="900" height="1124" loading="lazy" />
+      </div>
+      <div class="card demande">
+        <h2>On en parle ?</h2>
+        <p>Trois étapes : vous réglez la cotisation, vous référencez votre commerce depuis votre téléphone, le bureau valide et votre fiche passe en ligne.</p>
+        <div class="row">
+          {site.helloasso_url
+            ? <a class="btn btn-vert" href={site.helloasso_url} target="_blank" rel="noopener">Adhérer en ligne (HelloAsso)</a>
+            : <a class="btn btn-vert" href={`mailto:${site.email}?subject=${sujet}&body=${corps}`}>Demander mon adhésion</a>}
+          <a class="btn btn-ligne" href="/espace/fiche">Référencer mon commerce</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro-hand { font-size: 1.8rem; color: var(--vert); }
+  .formules { margin-top: 36px; }
+  .formule h2 { font-size: 2rem; }
+  .formule .pour { color: var(--gris); margin-top: 6px; }
+  .formule ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .formule li { padding-left: 30px; position: relative; }
+  .formule li::before { content: ''; position: absolute; left: 0; top: .35em; width: 18px; height: 10px; border-left: 3px solid var(--vert); border-bottom: 3px solid var(--vert); transform: rotate(-45deg); }
+  .formule .cotis { margin-top: 20px; font-size: .9rem; color: var(--gris); }
+  .formule.actif { background: var(--vert); color: var(--creme); }
+  .formule.actif .pour, .formule.actif .cotis { color: rgba(246,241,230,.8); }
+  .formule.actif li::before { border-color: var(--soleil); }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+  .photos img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; }
+  .demande { margin-top: 24px; display: grid; gap: 14px; justify-items: start; background: var(--kraft); }
+  .demande h2 { font-size: 2rem; }
+</style>

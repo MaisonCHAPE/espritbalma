@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Scallop from '../components/Scallop.astro';
+import site from '../data/site.json';
+---
+<Base title="L'association" description="Esprit Balma, l'association des commerçants du centre-ville de Balma : raison d'être et engagements.">
+  <section class="section">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">L'association</p>
+        <h1>Un collectif de commerçants, pas un club.</h1>
+        <p class="lead" style="margin-top:16px">Esprit Balma réunit les commerçants du centre-ville qui veulent faire vivre la ville ensemble : animations, entraide, visibilité commune. Une marque partagée, ouverte à tous les métiers.</p>
+      </div>
+      <img src="/logo/esprit-balma_vertical_association_couleur.svg" alt="Logo Esprit Balma" width="320" height="360" />
+    </div>
+  </section>
+  <Scallop height={44} />
+  <section class="section vert">
+    <div class="wrap">
+      <p class="eyebrow eyebrow-soleil">Nos engagements</p>
+      <h2>Ce que chaque adhérent s'engage à faire.</h2>
+      <div class="grid grid-2 eng">
+        {site.engagements.map((e, i) => (
+          <div class="eng-i"><span class="hand">{i + 1}.</span><div><h3>{e.titre}</h3><p>{e.texte}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="card contact">
+        <h2>Une question, une idée ?</h2>
+        <p>Écrivez au bureau : <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .about { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .about { grid-template-columns: 1.4fr 1fr; } }
+  .about img { width: min(70vw, 320px); height: auto; justify-self: center; }
+  .about h1 { margin-top: 8px; }
+  .vert { background: var(--vert); color: var(--creme); }
+  .eyebrow-soleil { color: var(--soleil); }
+  .vert h2 { margin-top: 8px; max-width: 18ch; }
+  .eng { margin-top: 36px; gap: 26px 40px; }
+  .eng-i { display: flex; gap: 14px; }
+  .eng-i .hand { font-size: 2rem; color: var(--soleil); line-height: 1; }
+  .eng-i h3 { font-size: 1.45rem; }
+  .eng-i p { opacity: .85; margin-top: 4px; }
+  .contact h2 { font-size: 2rem; }
+  .contact p { margin-top: 8px; }
+</style>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Comptoir from '../islands/Comptoir';
+---
+<Base title="Le Comptoir" noindex>
+  <Comptoir client:only="preact" />
+</Base>
+<style is:global>
+  .comptoir { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); overflow: hidden; height: calc(100dvh - 77px - var(--tabbar) - var(--safe-bottom) - env(safe-area-inset-top, 0px)); }
+  @media (min-width: 900px) { .comptoir { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: calc(100dvh - 77px); padding: 0 32px; gap: 24px; } }
+  body:has(.comptoir) .ftr { display: none; }
+  body:has(.comptoir) main { overflow: hidden; }
+  .salons { padding: 10px 16px 0; border-bottom: 1px solid #E6DECD; }
+  @media (min-width: 900px) { .salons { border: 0; padding: 24px 0; } }
+  .salons-t { display: none; }
+  @media (min-width: 900px) { .salons-t { display: block; margin-bottom: 12px; } }
+  .salons-l { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
+  @media (min-width: 900px) { .salons-l { flex-direction: column; } }
+  .salon { flex: none; text-align: left; background: none; border: 0; padding: 10px 14px; border-radius: 12px; font: 500 1rem var(--sans); color: var(--encre); cursor: pointer; }
+  .salon.on { background: var(--vert); color: var(--creme); font-weight: 700; }
+  .fil { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; overflow: hidden; background: var(--blanc); }
+  @media (min-width: 900px) { .fil { border-radius: 24px 24px 0 0; margin-top: 24px; } }
+  .fil-h { padding: 14px 18px; border-bottom: 1px solid #EFE8D8; }
+  .fil-h h1 { font-size: 1.6rem; }
+  .msgs { overflow-y: auto; padding: 12px 18px; overscroll-behavior: contain; }
+  .vide { padding: 24px 0; }
+  .jour { text-align: center; margin: 16px 0 8px; font-size: .8rem; color: var(--gris); text-transform: capitalize; }
+  .jour span { background: var(--creme); padding: 4px 12px; border-radius: 999px; }
+  .msg { position: relative; padding: 8px 36px 2px 0; }
+  .msg.suite { padding-top: 0; }
+  .msg-a { font-size: .9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+  .msg-a span { color: var(--gris); }
+  .msg-a time { color: var(--gris); font-size: .78rem; margin-left: 8px; }
+  .msg-t { white-space: pre-wrap; word-break: break-word; }
+  .msg-t.supprime { color: var(--gris); font-style: italic; }
+  .msg-img { max-width: min(100%, 320px); max-height: 320px; border-radius: 12px; margin-top: 6px; object-fit: cover; }
+  .msg-f { display: inline-block; margin-top: 6px; padding: 8px 12px; background: var(--creme); border-radius: 10px; text-decoration: none; font-weight: 500; }
+  .msg-menu { position: absolute; top: 4px; right: 0; display: flex; flex-direction: row-reverse; gap: 10px; align-items: center; }
+  .msg-menu > .lien { text-decoration: none; font-size: 1.3rem; padding: 0 6px; color: var(--gris); }
+  .composer { border-top: 1px solid #EFE8D8; padding: 10px 12px; display: grid; gap: 6px; background: var(--blanc); }
+  .composer-l { display: flex; gap: 8px; align-items: flex-end; }
+  .composer textarea { flex: 1; min-height: 46px; max-height: 160px; padding: 11px 14px; border-radius: 14px; border: 1.5px solid #DDD3BF; font: 1rem var(--sans); resize: none; }
+  .composer textarea:focus { outline: 3px solid var(--soleil); border-color: var(--vert); }
+  .pj { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--creme); font-size: 1.4rem; color: var(--vert); cursor: pointer; }
+  .pj:focus-within { outline: 3px solid var(--soleil); }
+  .charte-c { font-size: .78rem; }
+  .lecture-seule { padding: 16px 18px; color: var(--gris); border-top: 1px solid #EFE8D8; }
+</style>

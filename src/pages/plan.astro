@@ -1,0 +1,57 @@
+---
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import Carte from '../islands/Carte';
+import { getCommerces } from '../lib/data';
+
+const commerces = await getCommerces();
+const points = commerces
+  .filter((c) => c.lat != null && c.lng != null)
+  .map((c) => ({ slug: c.slug, nom: c.nom, metier: c.metier, adresse: c.adresse, lat: c.lat!, lng: c.lng! }));
+---
+<Base title="Le plan" description="Le plan des commerces adhérents Esprit Balma au centre-ville de Balma.">
+  <section class="section plan">
+    <div class="wrap">
+      <p class="eyebrow">Le plan</p>
+      <h1>Tout est à deux pas.</h1>
+      <p class="lead" style="margin-top:14px">Les commerces adhérents autour de l'avenue des Mimosas. Touchez un repère pour la fiche.</p>
+    </div>
+    <div class="wrap carte-wrap">
+      <Carte client:only="preact" points={points} />
+      {points.length === 0 && <p class="sans-points">Les commerces apparaîtront sur le plan dès que leur fiche sera validée.</p>}
+    </div>
+    <div class="wrap">
+      <h2 class="h-liste">La liste</h2>
+      <ul class="liste">
+        {commerces.map((c) => (
+          <li>
+            <div>
+              <a class="nom" href={`/commerces/${c.slug}`}>{c.nom}</a>
+              <p>{c.metier} · {c.adresse}</p>
+            </div>
+            {c.lat != null && <button type="button" class="chip voir" data-slug={c.slug}>Sur le plan</button>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.voir').forEach((b) =>
+    b.addEventListener('click', () => window.dispatchEvent(new CustomEvent('eb:focus', { detail: b.dataset.slug }))),
+  );
+</script>
+<style>
+  .plan { padding-top: 40px; }
+  .carte-wrap { margin-top: 24px; position: relative; }
+  .carte-wrap :global(.eb-map) { height: min(62vh, 560px); border-radius: 24px; overflow: hidden; border: 1.5px solid #E4DCCB; background: #E9E3D3; z-index: 0; }
+  .carte-wrap :global(.eb-pin) { background: none; border: 0; }
+  .carte-wrap :global(.leaflet-popup-content) { font: 1rem var(--sans); line-height: 1.4; }
+  .sans-points { margin-top: 10px; color: var(--gris); }
+  .h-liste { font-size: 2rem; margin: 40px 0 16px; }
+  .liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .liste li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--blanc); border-radius: 16px; padding: 16px 18px; }
+  .liste .nom { font-family: var(--serif); font-size: 1.4rem; text-decoration: none; color: var(--encre); }
+  .liste p { color: var(--gris); font-size: .92rem; }
+  .voir { flex: none; }
+</style>

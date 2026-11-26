@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Bureau from '../islands/Bureau';
+---
+<Base title="Espace bureau" noindex>
+  <section class="app">
+    <div class="wrap" style="max-width:960px">
+      <Bureau client:only="preact" />
+    </div>
+  </section>
+</Base>
+<style is:global>
+  .bur-fiche { padding: 0; overflow: hidden; }
+  .bur-tete { width: 100%; display: flex; gap: 14px; align-items: center; background: none; border: 0; padding: 16px 18px; text-align: left; font: 1rem var(--sans); cursor: pointer; color: var(--encre); }
+  .vignette { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none; }
+  .vignette.vide { background: var(--kraft); display: block; }
+  .bur-detail { padding: 0 18px 18px; }
+  .bur-photos { display: flex; gap: 8px; overflow-x: auto; }
+  .bur-photos img { height: 120px; width: auto; border-radius: 12px; }
+  .bur-dl { display: grid; grid-template-columns: 1fr; gap: 2px 16px; margin: 0; }
+  @media (min-width: 640px) { .bur-dl { grid-template-columns: 140px 1fr; } }
+  .bur-dl dt { font-weight: 700; font-size: .88rem; color: var(--vert); margin-top: 8px; }
+  .bur-dl dd { margin: 0; }
+  @media (min-width: 640px) { .bur-dl dt, .bur-dl dd { margin-top: 8px; } }
+  .bur-quote { margin: 0; padding: 12px 16px; background: var(--creme); border-radius: 12px; white-space: pre-wrap; }
+</style>

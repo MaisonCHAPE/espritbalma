@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Scallop from '../components/Scallop.astro';
+const moments = [
+  { quand: 'Mercredi et samedi matin', titre: 'Le marché du cœur de ville', texte: "Le marché de plein vent s'installe sur l'avenue des Mimosas. On fait ses courses, on discute, on finit au café." },
+  { quand: 'Tous les matins', titre: 'Le café du matin', texte: "Un café en terrasse, les nouvelles du quartier, le débat du jour. C'est là que la ville se raconte." },
+  { quand: 'À la sortie de l’école', titre: 'Les trottoirs aux enfants', texte: "Sur les trottoirs élargis, les enfants courent, les parents courent derrière. Une avenue où l'on prend le temps." },
+  { quand: 'En semaine', titre: 'Le conseil du commerçant', texte: "Celui qui connaît vos goûts, qui met de côté, qui sait ce qu'il faut pour le repas de dimanche." },
+  { quand: 'Le vendredi soir', titre: "L'apéro en terrasse", texte: "Les journées finissent dehors, entre voisins, à deux pas de chez soi." },
+  { quand: 'Bientôt', titre: 'Les Mimosas en fête', texte: "Les commerçants sortent sur l'avenue : stands, dégustations, musique, jeux. On investit la rue, on la fait vivre." },
+];
+---
+<Base title="Vivre Balma" description="L'art de vivre au centre-ville de Balma : l'avenue des Mimosas, ses commerçants, son marché, ses terrasses.">
+  <section class="section">
+    <div class="wrap intro">
+      <p class="hand intro-hand">L'art de vivre à Balma</p>
+      <h1>Les Mimosas,<br />notre terrain de jeu.</h1>
+      <div class="intro-txt">
+        <p class="lead">L'avenue des Mimosas a fait peau neuve : pierre claire, trottoirs élargis, arbres, pistes cyclables, une circulation plus calme. Et elle fait parler au comptoir.</p>
+        <p class="lead">On cherche où se garer. Les enfants courent sur les trottoirs, les parents courent derrière. Nous, on a décidé d'en faire notre rue : on va l'investir, l'animer, la faire vivre.</p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap"><img class="vb-photo" src="/img/ambiance/terrasse-bar-du-commerce.jpg" alt="Terrasse de café animée sur l'avenue des Mimosas" width="1200" height="899" /></div>
+  <Scallop height={44} />
+  <section class="section moments-bg">
+    <div class="wrap">
+      <div class="grid grid-3 moments">
+        {moments.map((m) => (
+          <article class="moment">
+            <p class="hand quand">{m.quand}</p>
+            <h2>{m.titre}</h2>
+            <p>{m.texte}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap cta">
+      <h2>Le centre-ville, c'est ici.</h2>
+      <p class="lead">Trouvez vos commerçants, suivez l'agenda, venez nous voir.</p>
+      <div class="cta-b"><a class="btn btn-vert" href="/commerces">Les commerces</a><a class="btn btn-ligne" href="/agenda">L'agenda</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro-hand { font-size: 1.9rem; color: var(--vert); transform: rotate(-2deg); display: inline-block; }
+  .intro h1 { margin-top: 6px; }
+  .intro-txt { display: grid; gap: 14px; margin-top: 18px; }
+  @media (min-width: 900px) { .intro-txt { grid-template-columns: 1fr 1fr; gap: 32px; } .intro-txt .lead { max-width: none; } }
+  .vb-photo { width: 100%; height: clamp(240px, 45vw, 520px); object-fit: cover; border-radius: 28px; margin-bottom: 40px; }
+  .moments-bg { background: var(--vert); color: var(--creme); }
+  .moments { gap: 22px; }
+  .moment { border-top: 2px solid rgba(246,241,230,.35); padding-top: 18px; }
+  .quand { color: var(--soleil); font-size: 1.6rem; }
+  .moment h2 { font-size: 1.9rem; margin-top: 4px; }
+  .moment p:last-child { margin-top: 10px; opacity: .88; }
+  .cta { text-align: center; display: grid; justify-items: center; gap: 14px; }
+  .cta-b { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+</style>

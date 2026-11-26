@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const mail = site.email;
+---
+<Base title="Conditions d'utilisation" description="Les règles d'usage d'espritbalma.fr : comptes, fiches commerces, Le Comptoir, carte fidélité.">
+  <section class="section">
+    <div class="wrap legal">
+      <p class="eyebrow">Règles du jeu</p>
+      <h1>Conditions d'utilisation</h1>
+      <p class="maj">Dernière mise à jour : [date de mise en ligne]</p>
+
+      <h2>1. Le service</h2>
+      <p>espritbalma.fr est le site et l'app de {site.association}. Il permet aux habitants de trouver les commerces du centre-ville de Balma et leurs événements, et aux commerçants adhérents de tenir leur fiche à jour et d'échanger entre eux. Le service est gratuit pour les habitants. Rien n'y est vendu en ligne.</p>
+
+      <h2>2. Le compte</h2>
+      <p>La connexion se fait par un code à usage unique envoyé par e-mail. Un compte est personnel : ne transmettez pas vos codes. Vous pouvez demander la suppression de votre compte à tout moment depuis « Mon compte » ou à <a href={`mailto:${mail}`}>{mail}</a>.</p>
+
+      <h2>3. Les fiches commerces</h2>
+      <p>Seul un commerçant adhérent peut demander le référencement de son commerce. Il garantit que les informations sont exactes et à jour, et qu'il détient les droits sur les photos publiées (y compris l'accord écrit des personnes reconnaissables). Chaque fiche est relue par le bureau avant sa première mise en ligne. Une fiche en ligne peut être modifiée par son commerçant ; le bureau peut la suspendre si elle ne respecte pas ces règles ou la charte des adhérents.</p>
+
+      <h2 id="charte">4. La charte des adhérents</h2>
+      <ol>{site.engagements.map((e) => <li><strong>{e.titre}.</strong> {e.texte}</li>)}</ol>
+
+      <h2 id="comptoir">5. Le Comptoir</h2>
+      <p>Le Comptoir est réservé aux adhérents dont la fiche est en ligne et au bureau. On y échange entre voisins de boutique : entraide, bons plans, préparation des événements.</p>
+      <ul>
+        <li>Respect et courtoisie : pas d'insulte, de propos discriminatoires, de dénigrement d'un adhérent ou d'un client.</li>
+        <li>Ce qui se dit au Comptoir reste au Comptoir : pas de capture partagée à l'extérieur sans accord.</li>
+        <li>Pas de données personnelles de clients (noms, coordonnées, photos) dans les messages.</li>
+        <li>Pièces jointes : photos, PDF et documents bureautiques, 10 Mo maximum.</li>
+        <li>Les messages ne sont pas modifiables. Chacun peut supprimer les siens et signaler un message au bureau, qui peut le supprimer.</li>
+        <li>Le salon #annonces-du-bureau est en lecture seule.</li>
+      </ul>
+
+      <h2>6. La carte fidélité</h2>
+      <p>Lorsque la carte est active, un commerçant adhérent peut créditer des points sur présentation du code membre. Les points n'ont pas de valeur monétaire, ne sont ni échangeables ni remboursables, et ne donnent droit qu'aux avantages annoncés par l'association. L'association peut faire évoluer ou arrêter le programme en prévenant ses membres.</p>
+
+      <h2>7. Responsabilité</h2>
+      <p>L'association fait de son mieux pour que les informations publiées soient justes, mais les horaires et offres relèvent de chaque commerçant. Le service peut être interrompu pour maintenance.</p>
+
+      <h2>8. Modifications et droit applicable</h2>
+      <p>Ces conditions peuvent évoluer ; la date de mise à jour figure en haut de page. Droit français. Contact : <a href={`mailto:${mail}`}>{mail}</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .legal { max-width: 780px; }
+  .legal h2 { font-size: 1.6rem; margin: 32px 0 10px; scroll-margin-top: 100px; }
+  .legal p, .legal li { color: var(--gris); margin-bottom: 8px; }
+  .legal ul, .legal ol { padding-left: 20px; }
+  .maj { font-size: .9rem; margin-top: 8px; }
+</style>

@@ -1,0 +1,32 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/commerces', label: 'Les commerces' },
+  { href: '/agenda', label: 'Agenda' },
+  { href: '/plan', label: 'Le plan' },
+  { href: '/vivre-balma', label: 'Vivre Balma' },
+  { href: '/association', label: "L'association" },
+];
+---
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="/" class="hdr-logo" aria-label="Esprit Balma, accueil">
+      <img src="/logo/esprit-balma_vertical_couleur.svg" alt="" width="64" height="64" />
+    </a>
+    <nav aria-label="Navigation principale" class="hdr-nav">
+      {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      <a href="/compte" aria-current={path.startsWith('/compte') ? 'page' : undefined}>Mon compte</a>
+      <a href="/adherer" class="btn btn-vert hdr-cta">Adhérer</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 20; background: rgba(246, 241, 230, .92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid #E6DECD; padding-top: env(safe-area-inset-top, 0px); }
+  .hdr-in { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+  .hdr-logo img { width: 52px; height: auto; }
+  .hdr-nav { display: none; align-items: center; gap: 20px; font-size: .96rem; }
+  .hdr-nav a:not(.btn) { color: var(--encre); text-decoration: none; font-weight: 500; }
+  .hdr-nav a[aria-current="page"] { color: var(--vert); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .hdr-cta { min-height: 44px; }
+  @media (min-width: 900px) { .hdr-nav { display: flex; } }
+</style>

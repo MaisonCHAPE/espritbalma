@@ -1,0 +1,32 @@
+---
+import type { Commerce } from '../lib/data';
+interface Props { c: Commerce }
+const { c } = Astro.props;
+const photo = c.photos?.[0];
+---
+<a href={`/commerces/${c.slug}`} class="cc" data-cat={c.categorie}>
+  {photo && <img class="cc-img" src={photo} alt="" width="600" height="400" loading="lazy" decoding="async" />}
+  <div class="cc-body">
+    <div class="cc-top">
+      <span class="cc-cat">{c.categorie}</span>
+      {c.exemple && <span class="cc-ex">Exemple</span>}
+    </div>
+    <h3>{c.nom}</h3>
+    <p class="cc-metier">{c.metier}</p>
+    <p class="cc-adr">{c.adresse}</p>
+    <span class="cc-go" aria-hidden="true">Voir la fiche →</span>
+  </div>
+</a>
+<style>
+  .cc { display: flex; flex-direction: column; background: var(--blanc); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--encre); border: 1.5px solid transparent; transition: border-color .15s, transform .15s; }
+  .cc:hover { border-color: var(--vert); color: var(--encre); transform: translateY(-2px); }
+  .cc-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .cc-body { display: flex; flex-direction: column; gap: 6px; padding: 22px; flex: 1; }
+  .cc-top { display: flex; justify-content: space-between; gap: 8px; }
+  .cc-cat { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--vert); }
+  .cc-ex { font-size: .75rem; background: #F1EADB; padding: 2px 10px; border-radius: 999px; color: var(--gris); }
+  .cc h3 { font-size: 1.6rem; margin-top: 6px; }
+  .cc-metier { color: var(--gris); }
+  .cc-adr { font-size: .9rem; color: var(--gris); }
+  .cc-go { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--vert); }
+</style>

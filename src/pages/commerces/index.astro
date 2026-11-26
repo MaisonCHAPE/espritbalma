@@ -1,0 +1,86 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import CommerceCard from '../../components/CommerceCard.astro';
+import { getCommerces } from '../../lib/data';
+import { CATEGORIES } from '../../lib/format';
+
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const commerces = await getCommerces();
+const presentes = new Set(commerces.map((c) => c.categorie));
+const categories = [...CATEGORIES.filter((c) => presentes.has(c)), ...[...presentes].filter((c) => !CATEGORIES.includes(c))];
+---
+<Base title="Les commerces" description="Annuaire des commerçants adhérents d'Esprit Balma, au centre-ville de Balma : adresses, horaires, itinéraire, contact.">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Annuaire</p>
+      <h1>Les commerces</h1>
+      <p class="lead" style="margin-top:14px">Tous les adhérents Esprit Balma, à deux pas de chez vous.</p>
+
+      <div class="tools">
+        <label class="search">
+          <span class="sr-only">Rechercher un commerce</span>
+          <input id="q" type="search" placeholder="Rechercher : boulangerie, fleurs, cadeau…" autocomplete="off" enterkeyhint="search" />
+        </label>
+        <div class="chips" role="group" aria-label="Filtrer par catégorie">
+          <button class="chip" type="button" data-f="" aria-pressed="true">Tout</button>
+          {categories.map((c) => <button class="chip" type="button" data-f={c} aria-pressed="false">{c}</button>)}
+        </div>
+        <a class="plan-link" href="/plan">Voir sur le plan →</a>
+      </div>
+
+      {commerces.length === 0 ? (
+        <div class="card vide-total">
+          <h2>Les premières fiches arrivent.</h2>
+          <p>Les commerçants sont en train de s'inscrire. Revenez très vite.</p>
+          <a class="btn btn-vert" href="/espace/fiche">Je suis commerçant : je référence mon commerce</a>
+        </div>
+      ) : (
+        <div class="grid grid-3" id="liste">
+          {commerces.map((c) => (
+            <div class="item" data-cat={c.categorie} data-txt={norm(`${c.nom} ${c.metier} ${c.description} ${c.services.join(' ')} ${c.categorie}`)}>
+              <CommerceCard c={c} />
+            </div>
+          ))}
+        </div>
+      )}
+      <p id="vide" class="vide" hidden>Aucun commerce ne correspond. Essayez un autre mot.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const q = document.getElementById('q') as HTMLInputElement;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const items = [...document.querySelectorAll<HTMLElement>('.item')];
+  const vide = document.getElementById('vide')!;
+  let cat = new URLSearchParams(location.search).get('categorie') || '';
+  function apply() {
+    const t = norm(q.value.trim());
+    let n = 0;
+    items.forEach((el) => {
+      const ok = (!cat || el.dataset.cat === cat) && (!t || (el.dataset.txt || '').includes(t));
+      el.hidden = !ok; if (ok) n++;
+    });
+    vide.hidden = n > 0 || items.length === 0;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.f || '') === cat)));
+  }
+  chips.forEach((b) => b.addEventListener('click', () => { cat = b.dataset.f || ''; apply(); }));
+  q.addEventListener('input', apply);
+  apply();
+</script>
+
+<style>
+  .tools { display: grid; gap: 14px; margin: 28px 0 24px; }
+  .search input { width: 100%; min-height: 52px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #E4DCCB; background: var(--blanc); font: 1rem var(--sans); color: var(--encre); }
+  .search input:focus { outline: 3px solid var(--soleil); border-color: var(--vert); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .chips .chip { flex: none; }
+  .plan-link { font-weight: 700; text-decoration: none; }
+  .item[hidden] { display: none; }
+  .item { display: flex; } .item > :global(a) { flex: 1; }
+  .vide { margin-top: 24px; color: var(--gris); }
+  .vide-total { display: grid; gap: 12px; justify-items: start; }
+  .vide-total h2 { font-size: 2rem; }
+</style>

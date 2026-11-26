@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import TabBar from '../components/TabBar.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+interface Props { title?: string; description?: string; noindex?: boolean; image?: string; }
+const { title, description = `${site.association}. ${site.signature}`, noindex = false, image = '/img/og.png' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.nom}` : `${site.nom} · ${site.signature}`;
+const canonical = new URL(Astro.url.pathname, site.url);
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content="#1F4D33" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Esprit Balma" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content={site.nom} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, site.url)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <slot name="head" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Organization',
+    name: site.nom, alternateName: site.association, url: site.url,
+    logo: new URL('/icons/icon-512.png', site.url).href, email: site.email,
+    areaServed: { '@type': 'City', name: 'Balma' }
+  })} />
+</head>
+<body>
+  <a class="sr-only" href="#contenu">Aller au contenu</a>
+  <Header />
+  <main id="contenu"><slot /></main>
+  <Footer />
+  <TabBar />
+</body>
+</html>

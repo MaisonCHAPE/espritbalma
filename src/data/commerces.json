@@ -1,0 +1,125 @@
+[
+  {
+    "slug": "le-bar-du-commerce",
+    "nom": "Le Bar du Commerce",
+    "categorie": "Bouche",
+    "metier": "Café, bar, brasserie",
+    "adresse": "Avenue des Mimosas, 31130 Balma",
+    "description": "Le café du coin : le petit noir du matin, le plat du jour à midi, l'apéro en terrasse le soir. Fiche d'exemple.",
+    "services": [
+      "Terrasse",
+      "Plat du jour",
+      "Retransmissions sportives",
+      "Apéro du vendredi"
+    ],
+    "telephone": "",
+    "site": "",
+    "instagram": "",
+    "google": "",
+    "exemple": true,
+    "photo": "/img/commerces/le-bar-du-commerce.jpg"
+  },
+  {
+    "slug": "cave-cepages",
+    "nom": "Cave Cépages",
+    "categorie": "Bouche",
+    "metier": "Caviste",
+    "adresse": "8 avenue de Toulouse, 31130 Balma",
+    "description": "Cave à vins d'Occitanie, dégustations et conseils, coffrets cadeaux.",
+    "services": [
+      "Dégustations",
+      "Coffrets cadeaux",
+      "Retrait de commande"
+    ],
+    "telephone": "",
+    "site": "https://maisonchape.fr",
+    "instagram": "",
+    "google": "",
+    "exemple": false
+  },
+  {
+    "slug": "exemple-boulangerie",
+    "nom": "[Boulangerie]",
+    "categorie": "Bouche",
+    "metier": "Boulangerie, pâtisserie",
+    "adresse": "[Adresse], 31130 Balma",
+    "description": "Fiche d'exemple : à remplacer par un commerce adhérent.",
+    "services": [
+      "Commande en ligne",
+      "Produits locaux"
+    ],
+    "telephone": "",
+    "site": "",
+    "instagram": "",
+    "google": "",
+    "exemple": true
+  },
+  {
+    "slug": "exemple-mode",
+    "nom": "[Boutique de mode]",
+    "categorie": "Mode & beauté",
+    "metier": "Prêt-à-porter",
+    "adresse": "[Adresse], 31130 Balma",
+    "description": "Fiche d'exemple : à remplacer par un commerce adhérent.",
+    "services": [
+      "Retouches",
+      "Carte cadeau"
+    ],
+    "telephone": "",
+    "site": "",
+    "instagram": "",
+    "google": "",
+    "exemple": true
+  },
+  {
+    "slug": "exemple-maison",
+    "nom": "[Fleuriste]",
+    "categorie": "Maison & cadeaux",
+    "metier": "Fleuriste",
+    "adresse": "[Adresse], 31130 Balma",
+    "description": "Fiche d'exemple : à remplacer par un commerce adhérent.",
+    "services": [
+      "Livraison",
+      "Événements"
+    ],
+    "telephone": "",
+    "site": "",
+    "instagram": "",
+    "google": "",
+    "exemple": true
+  },
+  {
+    "slug": "exemple-services",
+    "nom": "[Agence immobilière]",
+    "categorie": "Services",
+    "metier": "Immobilier",
+    "adresse": "[Adresse], 31130 Balma",
+    "description": "Fiche d'exemple : à remplacer par un commerce adhérent.",
+    "services": [
+      "Estimation",
+      "Gestion locative"
+    ],
+    "telephone": "",
+    "site": "",
+    "instagram": "",
+    "google": "",
+    "exemple": true
+  },
+  {
+    "slug": "exemple-sante",
+    "nom": "[Opticien]",
+    "categorie": "Santé & bien-être",
+    "metier": "Opticien",
+    "adresse": "[Adresse], 31130 Balma",
+    "description": "Fiche d'exemple : à remplacer par un commerce adhérent.",
+    "services": [
+      "Examen de vue",
+      "Réparations"
+    ],
+    "telephone": "",
+    "site": "",
+    "instagram": "",
+    "google": "",
+    "exemple": true
+  }
+]

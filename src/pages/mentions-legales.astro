@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const siege = site.adresse_siege || '[adresse du siège]';
+---
+<Base title="Mentions légales">
+  <section class="section">
+    <div class="wrap legal">
+      <h1>Mentions légales</h1>
+      <h2>Éditeur</h2>
+      <p>{site.association} (« Esprit Balma »), association régie par la loi du 1er juillet 1901.<br />Siège : {siege}. Numéro RNA : [W…]. SIREN (le cas échéant) : [—].<br />Contact : <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p>Directeur de la publication : [prénom nom], [président·e] de l'association.</p>
+      <h2>Hébergement</h2>
+      <p>Site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.</p>
+      <p>Base de données, comptes et fichiers : Supabase Inc. — supabase.com. Les données sont hébergées dans un centre de données situé dans l'Union européenne.</p>
+      <h2>Données personnelles</h2>
+      <p>Voir la <a href="/confidentialite">politique de confidentialité</a> et les <a href="/cgu">conditions d'utilisation</a>.</p>
+      <h2>Contenus des fiches</h2>
+      <p>Les informations et photos des fiches commerces sont fournies par chaque commerçant adhérent, qui en garantit l'exactitude et les droits. Une erreur ? Écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <h2>Crédits</h2>
+      <p>Identité visuelle : Esprit Balma. Typographies : DM Serif Display, DM Sans, Caveat (licence SIL Open Font). Fond de carte : © les contributeurs d'OpenStreetMap. Géocodage des adresses : service de la Géoplateforme (IGN).</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .legal { max-width: 760px; }
+  .legal h2 { font-size: 1.6rem; margin: 32px 0 10px; }
+  .legal p { margin-bottom: 10px; color: var(--gris); }
+</style>

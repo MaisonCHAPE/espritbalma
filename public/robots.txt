@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /compte
+Disallow: /espace
+Disallow: /comptoir
+Disallow: /bureau
+Sitemap: https://espritbalma.fr/sitemap-index.xml
+Sitemap: https://espritbalma.fr/sitemap-commerces.xml

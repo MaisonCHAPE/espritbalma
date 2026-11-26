@@ -1,0 +1,11 @@
+<!-- À coller dans Supabase : Authentication → Emails → Templates,
+     dans « Magic Link » ET dans « Confirm signup ».
+     Sujet conseillé : Votre code Esprit Balma : {{ .Token }} -->
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;background:#F6F1E6;color:#1B1B1B">
+  <p style="font-size:15px;margin:0 0 8px">Bonjour,</p>
+  <p style="font-size:15px;margin:0 0 20px">Voici votre code pour vous connecter à Esprit Balma :</p>
+  <p style="font-size:34px;font-weight:bold;letter-spacing:8px;text-align:center;background:#1F4D33;color:#F6F1E6;border-radius:14px;padding:18px 0;margin:0 0 20px">{{ .Token }}</p>
+  <p style="font-size:14px;color:#5C5A55;margin:0 0 8px">Saisissez-le dans l'app ou sur espritbalma.fr. Il expire dans une heure.</p>
+  <p style="font-size:14px;color:#5C5A55;margin:0">Vous n'avez rien demandé ? Ignorez cet e-mail.</p>
+  <p style="font-size:13px;color:#1F4D33;margin:24px 0 0;font-weight:bold">Esprit Balma · Vos commerçants à deux pas.</p>
+</div>

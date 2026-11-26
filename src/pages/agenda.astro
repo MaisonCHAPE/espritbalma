@@ -1,0 +1,130 @@
+---
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { getEvenements } from '../lib/data';
+import { fmtCreneau, fmtDate } from '../lib/format';
+
+const evenements = await getEvenements();
+const isUuid = (id: string) => /^[0-9a-f-]{36}$/.test(id);
+---
+<Base title="Agenda" description="Les rendez-vous du centre-ville de Balma : animations, marchés, dégustations, soirées. Ajoutez-les à votre agenda en un clic.">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Agenda</p>
+      <h1>Ce qui se passe<br />au centre-ville.</h1>
+      <p class="lead" style="margin-top:14px">Animations, dégustations, soirées : les rendez-vous des commerçants de Balma.</p>
+
+      <div class="chips filtres" role="group" aria-label="Filtrer par période">
+        <button class="chip" type="button" data-p="" aria-pressed="true">Tout</button>
+        <button class="chip" type="button" data-p="aujourdhui" aria-pressed="false">Aujourd'hui</button>
+        <button class="chip" type="button" data-p="weekend" aria-pressed="false">Ce week-end</button>
+        <button class="chip" type="button" data-p="mois" aria-pressed="false">Ce mois-ci</button>
+      </div>
+
+      <ul class="events">
+        {evenements.map((e) => (
+          <li class="ev" data-debut={e.debut || ''} data-fin={e.fin || e.debut || ''}>
+            <div class="ev-date">
+              {e.debut ? (
+                <>
+                  <span class="ev-j">{fmtDate(e.debut, { weekday: 'short' })}</span>
+                  <span class="ev-n">{fmtDate(e.debut, { day: 'numeric' })}</span>
+                  <span class="ev-m">{fmtDate(e.debut, { month: 'short' })}</span>
+                </>
+              ) : <span class="hand ev-bientot">Bientôt</span>}
+            </div>
+            <div class="ev-body">
+              <p class="eyebrow">{e.categorie}</p>
+              <h2>{e.titre}</h2>
+              <p class="ev-meta">{fmtCreneau(e.debut, e.fin)}{e.lieu && ` · ${e.lieu}`}</p>
+              {e.commerce_slug && <p class="ev-chez">Chez <a href={`/commerces/${e.commerce_slug}`}>{e.commerce_nom}</a></p>}
+              {e.description && <p class="ev-txt">{e.description}</p>}
+              {e.debut && isUuid(e.id) && (
+                <a class="btn btn-ligne ev-ics" href={`/agenda/${e.id}.ics`}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4M12 13v5M9.5 15.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                  Ajouter à mon agenda
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div id="vide" class="card vide" hidden={evenements.length > 0}>
+        <h2>Rien de prévu sur cette période.</h2>
+        <p>Les commerçants préparent la suite. Jetez un œil aux autres dates.</p>
+      </div>
+
+      <div class="card sub">
+        <h3>Ne ratez rien.</h3>
+        <p>Ajoutez Esprit Balma à l'écran d'accueil de votre téléphone, et suivez-nous sur les réseaux. Une idée d'événement ? Écrivez-nous : <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Filtres calculés sur le téléphone, à l'heure de Balma.
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.filtres .chip')];
+  const items = [...document.querySelectorAll<HTMLElement>('.ev')];
+  const vide = document.getElementById('vide')!;
+  function fenetre(p: string): [number, number] | null {
+    const now = new Date();
+    const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const jour = 24 * 3600 * 1000;
+    if (p === 'aujourdhui') return [d0.getTime(), d0.getTime() + jour - 1];
+    if (p === 'weekend') {
+      const dow = d0.getDay(); // 0 dimanche … 6 samedi
+      const sam = dow === 0 ? new Date(d0.getTime() - jour) : new Date(d0.getTime() + ((6 - dow) % 7) * jour);
+      const debut = dow === 0 || dow === 6 ? d0.getTime() : sam.getTime();
+      return [debut, sam.getTime() + 2 * jour - 1];
+    }
+    if (p === 'mois') return [d0.getTime(), new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime() - 1];
+    return null;
+  }
+  function apply(p: string) {
+    const f = fenetre(p);
+    let n = 0;
+    items.forEach((el) => {
+      let ok = true;
+      if (f) {
+        const deb = el.dataset.debut ? Date.parse(el.dataset.debut) : NaN;
+        const fin = el.dataset.fin ? Date.parse(el.dataset.fin) : deb;
+        ok = !isNaN(deb) && deb <= f[1] && fin >= f[0];
+      }
+      el.hidden = !ok; if (ok) n++;
+    });
+    vide.hidden = n > 0;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.p || '') === p)));
+  }
+  chips.forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.p || '';
+    apply(p);
+    history.replaceState(null, '', p ? `?quand=${p}` : location.pathname);
+  }));
+  apply(new URLSearchParams(location.search).get('quand') || '');
+</script>
+
+<style>
+  .filtres { display: flex; gap: 8px; overflow-x: auto; margin-top: 28px; padding-bottom: 6px; scrollbar-width: none; }
+  .filtres .chip { flex: none; }
+  .events { list-style: none; padding: 0; margin: 20px 0 36px; display: grid; gap: 16px; }
+  .ev[hidden] { display: none; }
+  .ev { display: grid; grid-template-columns: 84px 1fr; gap: 18px; background: var(--blanc); border-radius: var(--radius); padding: 20px; }
+  @media (min-width: 700px) { .ev { grid-template-columns: 120px 1fr; padding: 30px; } }
+  .ev-date { background: var(--vert); color: var(--creme); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 6px; line-height: 1.05; min-height: 96px; align-self: start; }
+  .ev-j, .ev-m { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .ev-n { font-family: var(--serif); font-size: 2.4rem; color: var(--soleil); }
+  .ev-bientot { font-size: 1.5rem; }
+  .ev h2 { font-size: 1.8rem; margin-top: 4px; }
+  .ev-meta { color: var(--vert); font-weight: 700; margin-top: 8px; }
+  .ev-meta::first-letter { text-transform: uppercase; }
+  .ev-chez { margin-top: 4px; }
+  .ev-txt { color: var(--gris); margin-top: 6px; white-space: pre-line; }
+  .ev-ics { margin-top: 14px; min-height: 46px; font-size: .95rem; }
+  .vide { margin: -16px 0 36px; }
+  .vide h2 { font-size: 1.8rem; }
+  .vide p { color: var(--gris); margin-top: 6px; }
+  .sub h3 { font-size: 1.6rem; }
+  .sub p { margin-top: 8px; color: var(--gris); }
+</style>

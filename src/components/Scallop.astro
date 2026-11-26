@@ -1,0 +1,22 @@
+---
+// Bande rayée festonnée : le motif signature de la charte (le store).
+// Rayures à largeur fixe (en px) : le motif ne se déforme pas, du mobile au grand écran.
+interface Props { a?: string; b?: string; height?: number; stripe?: number; }
+const { a = 'var(--vert)', b = 'var(--creme)', height = 56, stripe = 44 } = Astro.props;
+const r = stripe / 2;
+const h = height;
+const id = `sc-${Math.random().toString(36).slice(2, 8)}`;
+const path = (x: number) => `M${x},0 h${stripe} v${h - r} a${r},${r} 0 0 1 -${stripe},0 Z`;
+---
+<div class="scallop" style={`height:${h}px`} aria-hidden="true">
+  <svg width="100%" height={h} xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id={id} width={stripe * 2} height={h} patternUnits="userSpaceOnUse">
+        <path d={path(0)} fill={a} />
+        <path d={path(stripe)} fill={b} />
+      </pattern>
+    </defs>
+    <rect width="100%" height={h} fill={`url(#${id})`} />
+  </svg>
+</div>
+<style>.scallop { width: 100%; line-height: 0; overflow: hidden; } .scallop svg { display: block; }</style>

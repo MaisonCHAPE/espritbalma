@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const mail = site.email;
+---
+<Base title="Politique de confidentialité" description="Quelles données Esprit Balma collecte, pourquoi, combien de temps, et comment exercer vos droits.">
+  <section class="section">
+    <div class="wrap legal">
+      <p class="eyebrow">Données personnelles</p>
+      <h1>Politique de confidentialité</h1>
+      <p class="maj">Dernière mise à jour : [date de mise en ligne]</p>
+
+      <h2>En bref</h2>
+      <ul>
+        <li>On collecte le minimum : votre e-mail, et ce que vous choisissez d'ajouter.</li>
+        <li>Pas de cookie publicitaire, pas de revente, pas de pistage d'un site à l'autre.</li>
+        <li>La mesure d'audience est anonyme et sans cookie.</li>
+        <li>Vous pouvez tout consulter, corriger ou supprimer en écrivant à <a href={`mailto:${mail}`}>{mail}</a>.</li>
+      </ul>
+
+      <h2>Qui est responsable ?</h2>
+      <p>{site.association}, association loi 1901 (coordonnées dans les <a href="/mentions-legales">mentions légales</a>). Contact pour toute question sur vos données : <a href={`mailto:${mail}`}>{mail}</a>.</p>
+
+      <h2>Quelles données, pour quoi faire ?</h2>
+      <table>
+        <thead><tr><th>Traitement</th><th>Données</th><th>Base légale</th><th>Durée</th></tr></thead>
+        <tbody>
+          <tr><td>Compte membre (connexion par code)</td><td>E-mail, prénom (facultatif), code membre, dates de connexion</td><td>Exécution du service demandé (CGU)</td><td>Jusqu'à la suppression du compte, ou 3 ans après la dernière connexion</td></tr>
+          <tr><td>Fiche commerce</td><td>Informations du commerce, coordonnées professionnelles, photos, liens</td><td>Exécution du service demandé (adhésion)</td><td>Tant que la fiche est en ligne, puis suppression sur demande ou à la fin de l'adhésion</td></tr>
+          <tr><td>Le Comptoir (adhérents)</td><td>Messages, pièces jointes, signalements</td><td>Exécution du service ; intérêt légitime (modération)</td><td>3 ans après l'envoi</td></tr>
+          <tr><td>Carte fidélité</td><td>Points crédités, commerce, date</td><td>Exécution du service demandé</td><td>Jusqu'à la suppression du compte</td></tr>
+          <tr><td>Statistiques des fiches</td><td>Compteurs par jour (vues, clics sur les boutons), sans donnée personnelle</td><td>Intérêt légitime (rendre compte aux adhérents)</td><td>3 ans</td></tr>
+          <tr><td>Mesure d'audience</td><td>Pages vues, type d'appareil, pays, de façon agrégée et sans cookie (Vercel Web Analytics)</td><td>Intérêt légitime</td><td>Selon la durée de conservation du service, données agrégées</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Qui y a accès ?</h2>
+      <p>Les membres du bureau de l'association, pour valider les fiches et modérer Le Comptoir. Votre prénom et votre commerce sont visibles des autres adhérents au Comptoir ; votre prénom est visible du commerçant qui crédite vos points. Rien n'est vendu ni cédé.</p>
+      <p>Prestataires techniques (sous-traitants) : Vercel Inc. (hébergement du site, États-Unis) et Supabase Inc. (base de données, comptes, fichiers, hébergés dans l'Union européenne). Les transferts éventuels hors de l'Union européenne sont encadrés par les garanties prévues par le RGPD (clauses contractuelles types de la Commission européenne ou cadre de protection des données UE–États-Unis). Le plan utilise les tuiles d'OpenStreetMap et le géocodage de l'IGN : votre navigateur les contacte directement pour afficher la carte et trouver une adresse.</p>
+
+      <h2>Cookies et stockage local</h2>
+      <p>Aucun cookie publicitaire ni de mesure d'audience. Quand vous vous connectez, votre session est conservée dans le stockage local de votre navigateur ou de l'app : c'est strictement nécessaire au service, donc sans consentement préalable. Elle disparaît à la déconnexion.</p>
+
+      <h2>Vos droits</h2>
+      <p>Vous pouvez accéder à vos données, les rectifier, les effacer, en limiter l'usage, vous y opposer, et les récupérer dans un format lisible. Écrivez à <a href={`mailto:${mail}`}>{mail}</a> : réponse sous un mois. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).</p>
+
+      <h2>Sécurité</h2>
+      <p>Connexion sans mot de passe par code à usage unique, accès aux données cloisonné par des règles de sécurité au niveau de la base (chacun ne voit que ce qui le concerne), échanges chiffrés (HTTPS).</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .legal { max-width: 820px; }
+  .legal h2 { font-size: 1.6rem; margin: 32px 0 10px; }
+  .legal p, .legal li { color: var(--gris); margin-bottom: 10px; }
+  .maj { font-size: .9rem; margin-top: 8px; }
+  .legal ul { padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid #E6DECD; min-width: 140px; }
+  th { color: var(--vert); }
+</style>

@@ -1,0 +1,46 @@
+---
+import site from '../data/site.json';
+import Scallop from './Scallop.astro';
+const r = site.reseaux as Record<string, string>;
+const reseaux = [
+  ['Instagram', r.instagram], ['Facebook', r.facebook], ['LinkedIn', r.linkedin], ['TikTok', r.tiktok], ['WhatsApp', r.whatsapp],
+].filter(([, url]) => url);
+---
+<footer class="ftr">
+  <Scallop a="var(--vert)" b="var(--creme)" height={40} />
+  <div class="ftr-bg">
+    <div class="wrap ftr-in">
+      <div class="ftr-brand">
+        <img src="/logo/esprit-balma_vertical_association_blanc.svg" alt="Esprit Balma, association des commerçants" width="170" height="190" loading="lazy" />
+        <p class="ftr-sign">{site.signature}</p>
+      </div>
+      <div class="ftr-cols">
+        <div>
+          <p class="ftr-t">Explorer</p>
+          <a href="/commerces">Les commerces</a><a href="/agenda">Agenda</a><a href="/vivre-balma">Vivre Balma</a><a href="/plan">Le plan</a><a href="/association">L'association</a><a href="/adherer">Adhérer</a><a href="/compte">Mon compte</a><a href="/espace">Espace commerçant</a>
+        </div>
+        <div>
+          <p class="ftr-t">Contact</p>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          {reseaux.map(([n, url]) => <a href={url} rel="noopener" target="_blank">{n}</a>)}
+        </div>
+      </div>
+    </div>
+    <div class="wrap ftr-legal"><span>© {new Date().getFullYear()} {site.association}</span><span class="ftr-l"><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a><a href="/cgu">Conditions d'utilisation</a></span></div>
+  </div>
+</footer>
+<style>
+  .ftr { margin-top: 40px; }
+  .ftr-bg { background: var(--vert); color: var(--creme); padding: 48px 0 28px; }
+  .ftr-in { display: grid; gap: 40px; }
+  @media (min-width: 800px) { .ftr-in { grid-template-columns: 1fr 1.4fr; align-items: start; } }
+  .ftr-brand img { width: 150px; height: auto; }
+  .ftr-sign { font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; margin-top: 18px; max-width: 16ch; }
+  .ftr-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .ftr-cols div { display: flex; flex-direction: column; gap: 10px; }
+  .ftr-t { font-weight: 700; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--soleil); }
+  .ftr a { color: var(--creme); text-decoration: none; word-break: break-word; }
+  .ftr a:hover { color: var(--blanc); text-decoration: underline; }
+  .ftr-l { display: flex; flex-wrap: wrap; gap: 16px; }
+  .ftr-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(246,241,230,.2); font-size: .85rem; opacity: .85; }
+</style>
