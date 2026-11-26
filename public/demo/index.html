@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 /* Mise en page : app mobile d'abord (barre d'onglets en bas), navigation haute à partir de 900px.
    Charte Esprit Balma : un seul univers visuel (crème + vert épicerie), choisi volontairement, pas de thème sombre. */
@@ -168,6 +170,11 @@ p { margin: 0; }
 .pin:focus-visible { outline: none; }
 .pin:focus-visible circle, .pin.on circle { stroke: var(--soleil); stroke-width: 4; }
 
+/* Carte */
+.carte-map { height: min(60vh, 520px); border-radius: 22px; overflow: hidden; border: 1.5px solid var(--trait); background: #E9E3D3; z-index: 0; }
+.eb-pin { background: none; border: 0; }
+.leaflet-popup-content { font: .95rem/1.45 var(--sans); }
+
 /* Compte, carte */
 .carte { background: var(--vert); color: var(--creme); border-radius: 22px; padding: 22px; display: flex; gap: 14px; justify-content: space-between; align-items: center; }
 .carte .eyebrow { color: var(--soleil); }
@@ -321,15 +328,16 @@ const PERSONAS = {
 
 function seed() {
   return {
-    v: 5, moi: null, fidelite: true,
+    v: 6, moi: null, fidelite: true,
     commerces: [
-      { id: 'c1', slug: 'la-fournee-des-mimosas', owner: 'commercant', statut: 'publiee', nom: 'La Fournée des Mimosas', categorie: 'Bouche', metier: 'Boulangerie, pâtisserie', description: "Pain au levain cuit sur place, viennoiseries pur beurre, la galette du dimanche. On met de côté votre baguette si vous passez tard.", services: ['Commande la veille', 'Produits locaux', 'Ouvert le dimanche'], horaires: 'Mardi – samedi : 6h30 – 19h30\nDimanche : 7h – 13h\nFermé le lundi', adresse: '14 Avenue des Mimosas, 31130 Balma', lat: 43.6094, lng: 1.4962, telephone: '05 61 00 00 01', instagram: '@lafournee', google: 'https://maps.google.com', whatsapp: '06 00 00 00 01', photos: [ASSETS.vitrine], exemple: true, modifiee: false, charte: true },
-      { id: 'c2', slug: 'cave-cepages', owner: 'autre', statut: 'publiee', nom: 'Cave Cépages', categorie: 'Bouche', metier: 'Caviste', description: "Cave à vins d'Occitanie, dégustations et conseils, coffrets cadeaux.", services: ['Dégustations', 'Coffrets cadeaux', 'Retrait de commande'], horaires: '', adresse: '8 Avenue de Toulouse, 31130 Balma', lat: 43.60953, lng: 1.49428, telephone: '', site: 'https://maisonchape.fr', photos: [], exemple: false, modifiee: false, charte: true },
-      { id: 'c3', slug: 'le-bar-du-commerce', owner: 'autre', statut: 'publiee', nom: 'Le Bar du Commerce', categorie: 'Bouche', metier: 'Café, bar, brasserie', description: "Le café du coin : le petit noir du matin, le plat du jour à midi, l'apéro en terrasse le soir.", services: ['Terrasse', 'Plat du jour', 'Apéro du vendredi'], horaires: 'Lundi – samedi : 7h – 22h', adresse: '3 Avenue des Mimosas, 31130 Balma', lat: 43.6091, lng: 1.4948, telephone: '05 61 00 00 02', photos: [ASSETS.bar, ASSETS.terrasse], exemple: true, modifiee: true, charte: true },
-      { id: 'c4', slug: 'l-atelier-fleuri', owner: 'autre', statut: 'publiee', nom: "L'Atelier Fleuri", categorie: 'Maison & cadeaux', metier: 'Fleuriste', description: 'Fleurs de saison, bouquets sur mesure, plantes et compositions pour les fêtes.', services: ['Livraison à Balma', 'Bouquets sur commande'], horaires: 'Mardi – dimanche : 9h – 19h', adresse: '21 Avenue des Mimosas, 31130 Balma', lat: 43.6097, lng: 1.4972, telephone: '05 61 00 00 03', photos: [], exemple: true, charte: true },
-      { id: 'c5', slug: 'optique-des-mimosas', owner: 'autre', statut: 'publiee', nom: 'Optique des Mimosas', categorie: 'Santé & bien-être', metier: 'Opticien', description: 'Lunettes de vue et solaires, examen de la vue, réparations minute.', services: ['Tiers payant', 'Sur rendez-vous'], horaires: 'Mardi – samedi : 9h30 – 19h', adresse: '9 Avenue des Mimosas, 31130 Balma', lat: 43.6089, lng: 1.4955, telephone: '05 61 00 00 04', photos: [], exemple: true, charte: true },
-      { id: 'c6', slug: 'maison-lune', owner: 'autre', statut: 'publiee', nom: 'Maison Lune', categorie: 'Mode & beauté', metier: 'Prêt-à-porter', description: 'Mode femme et accessoires, marques françaises, retouches offertes.', services: ['Retouches', 'Carte cadeau'], horaires: 'Mardi – samedi : 10h – 19h', adresse: '2 Place de la Libération, 31130 Balma', lat: 43.6101, lng: 1.4951, telephone: '05 61 00 00 05', photos: [ASSETS.tablier], exemple: true, charte: true },
-      { id: 'c7', slug: '', owner: 'autre', statut: 'envoyee', nom: 'Le Comptoir du Fromager', categorie: 'Bouche', metier: 'Fromagerie', description: 'Fromages fermiers d’Occitanie affinés sur place, plateaux pour les fêtes.', services: ['Plateaux sur commande'], horaires: 'Mardi – samedi : 9h – 19h30', adresse: '17 Avenue des Mimosas, 31130 Balma', lat: 43.6095, lng: 1.4967, telephone: '05 61 00 00 06', instagram: '@comptoirfromager', photos: [], exemple: true, charte: true },
+      { id: 'c1', slug: 'la-fournee-des-mimosas', owner: 'commercant', statut: 'publiee', nom: 'La Fournée des Mimosas', categorie: 'Bouche', metier: 'Boulangerie, pâtisserie', description: "Pain au levain cuit sur place, viennoiseries pur beurre, la galette du dimanche. On met de côté votre baguette si vous passez tard.", services: ['Commande la veille', 'Produits locaux', 'Ouvert le dimanche'], horaires: 'Mardi – samedi : 6h30 – 19h30\nDimanche : 7h – 13h\nFermé le lundi', adresse: '14 Avenue des Mimosas, 31130 Balma', lat: null, lng: null, telephone: '05 61 00 00 01', instagram: '@lafournee', google: 'https://maps.google.com', whatsapp: '06 00 00 00 01', photos: [ASSETS.vitrine], exemple: true, modifiee: false, charte: true },
+      { id: 'c2', slug: 'cave-cepages', owner: 'autre', statut: 'publiee', nom: 'Cave Cépages', categorie: 'Bouche', metier: 'Caviste', description: "Cave à vins d'Occitanie, dégustations et conseils, coffrets cadeaux.", services: ['Dégustations', 'Coffrets cadeaux', 'Retrait de commande'], horaires: '', adresse: '8 Avenue de Toulouse, 31130 Balma', lat: 43.60953, lng: 1.49428, telephone: '', site: 'https://maisonchape.fr', photos: [], exemple: false, reel: true, modifiee: false, charte: true },
+      { id: 'c3', slug: 'le-bar-du-commerce', owner: 'autre', statut: 'publiee', nom: 'Le Bar du Commerce', categorie: 'Bouche', metier: 'Café, bar, brasserie', description: "Le café du coin : le petit noir du matin, le plat du jour à midi, l'apéro en terrasse le soir.", services: ['Terrasse', 'Plat du jour', 'Apéro du vendredi'], horaires: 'Lundi – samedi : 7h – 22h', adresse: '3 Avenue des Mimosas, 31130 Balma', lat: null, lng: null, telephone: '05 61 00 00 02', photos: [ASSETS.bar, ASSETS.terrasse], exemple: true, modifiee: true, charte: true },
+      { id: 'c4', slug: 'l-atelier-fleuri', owner: 'autre', statut: 'publiee', nom: "L'Atelier Fleuri", categorie: 'Maison & cadeaux', metier: 'Fleuriste', description: 'Fleurs de saison, bouquets sur mesure, plantes et compositions pour les fêtes.', services: ['Livraison à Balma', 'Bouquets sur commande'], horaires: 'Mardi – dimanche : 9h – 19h', adresse: '21 Avenue des Mimosas, 31130 Balma', lat: null, lng: null, telephone: '05 61 00 00 03', photos: [], exemple: true, charte: true },
+      { id: 'c5', slug: 'la-maison-des-lunetiers', owner: 'autre', statut: 'publiee', illustration: true, nom: 'La Maison des Lunetiers', categorie: 'Santé & bien-être', metier: 'Opticien', description: 'Opticien à Balma, rue des Œillets.', services: [], horaires: '', adresse: '21 Rue des Œillets, 31130 Balma', lat: 43.60884, lng: 1.49474, telephone: '', photos: [], exemple: false, reel: true, charte: true },
+      { id: 'c8', slug: 'yves-jehanne', owner: 'autre', statut: 'publiee', illustration: true, nom: 'Yves Jehanne', categorie: 'Bouche', metier: 'Boulangerie, pâtisserie', description: 'Boulangerie-pâtisserie avenue de Toulouse.', services: [], horaires: '', adresse: '10 Avenue de Toulouse, 31130 Balma', lat: 43.60955, lng: 1.49441, telephone: '', photos: [], exemple: false, reel: true, charte: true },
+      { id: 'c6', slug: 'maison-lune', owner: 'autre', statut: 'publiee', nom: 'Maison Lune', categorie: 'Mode & beauté', metier: 'Prêt-à-porter', description: 'Mode femme et accessoires, marques françaises, retouches offertes.', services: ['Retouches', 'Carte cadeau'], horaires: 'Mardi – samedi : 10h – 19h', adresse: '2 Place de la Libération, 31130 Balma', lat: null, lng: null, telephone: '05 61 00 00 05', photos: [ASSETS.tablier], exemple: true, charte: true },
+      { id: 'c7', slug: '', owner: 'autre', statut: 'envoyee', nom: 'Le Comptoir du Fromager', categorie: 'Bouche', metier: 'Fromagerie', description: 'Fromages fermiers d’Occitanie affinés sur place, plateaux pour les fêtes.', services: ['Plateaux sur commande'], horaires: 'Mardi – samedi : 9h – 19h30', adresse: '17 Avenue des Mimosas, 31130 Balma', lat: null, lng: null, telephone: '05 61 00 00 06', instagram: '@comptoirfromager', photos: [], exemple: true, charte: true },
     ],
     evenements: [
       { id: 'e1', titre: 'Le centre-ville sort dehors', debut: prochainSamedi(10), fin: prochainSamedi(19), lieu: 'Avenue des Mimosas', categorie: 'Animation', description: 'Animations, dégustations et bons plans chez vos commerçants, toute la journée.', statut: 'publie', commerce: null, auteur: 'bureau' },
@@ -380,7 +388,7 @@ function seed() {
 
 let S;
 try { S = JSON.parse(localStorage.getItem('eb-demo') || 'null'); } catch (e) { S = null; }
-if (!S || S.v !== 5) S = seed();
+if (!S || S.v !== 6) S = seed();
 function save() { try { localStorage.setItem('eb-demo', JSON.stringify(S)); } catch (e) { /* stockage plein ou bloqué : la démo continue en mémoire */ } }
 const UI = { pad: null, essais: 0, bloque: 0, neuf: 0, cat: '', q: '', quand: '', salon: 'general', etape: 0, wizardId: null, ouvert: null, onglet: 'fiches', login: { email: '', code: '', etape: 'email' }, sugg: [], pin: null, menu: null, confirm: null, evForm: false, bureauEv: false };
 
@@ -499,7 +507,7 @@ function vFiche(slug) {
         ${a.length ? `<div class="stack"><a class="btn btn-vert" href="${esc(a[0][2])}" target="_blank" rel="noopener" data-track="${a[0][0]}">${a[0][1]}</a><div class="acts">${a.slice(1).map((x) => `<a class="act" href="${esc(x[2])}" target="_blank" rel="noopener" data-track="${x[0]}">${x[1]}</a>`).join('')}</div></div>` : ''}
         ${c.horaires ? `<div><p class="h-small">Horaires</p><p style="white-space:pre-line;margin-top:6px">${esc(c.horaires)}</p></div>` : ''}
         ${(c.services || []).length ? `<div class="stack" style="gap:8px"><p class="h-small">Services</p><ul class="puces">${c.services.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
-        <p class="adherent"><img src="${ASSETS.sym}" alt=""> Commerce adhérent Esprit Balma</p>
+        ${c.illustration ? '<p class="hint">Démo : commerce réel affiché à titre d’illustration, à partir de son adresse publique. Son adhésion n’est pas confirmée.</p>' : `<p class="adherent"><img src="${ASSETS.sym}" alt=""> Commerce adhérent Esprit Balma</p>`}
         ${c.exemple ? '<p class="hint">Fiche d’exemple pour la démo.</p>' : ''}
       </div>
     </div>
@@ -532,29 +540,47 @@ function vAgenda() {
 }
 
 function vPlan() {
-  const W = 400, H = 290, b = { la: [43.6082, 43.6106], ln: [1.4925, 1.4985] };
-  const x = (ln) => ((ln - b.ln[0]) / (b.ln[1] - b.ln[0])) * W, y = (la) => H - ((la - b.la[0]) / (b.la[1] - b.la[0])) * H;
+  const pts = publies().filter((c) => c.lat != null);
+  return `<div class="wrap page">
+    <div><p class="eyebrow">Le plan</p><h1>Tout est à deux pas.</h1><p class="lead" style="margin-top:8px">Les commerces du centre-ville de Balma. Touchez un repère pour la fiche et l’itinéraire.</p></div>
+    <div id="carte" class="carte-map" role="region" aria-label="Carte des commerces du centre-ville de Balma"></div>
+    <h2>La liste</h2>
+    <ul class="liste">${publies().map((c) => `<li><div><a href="#fiche-${c.slug}" style="font-family:var(--serif);font-size:1.25rem;color:var(--encre);text-decoration:none">${esc(c.nom)}</a><p class="hint">${esc(c.metier)} · ${esc(c.adresse)}</p></div>${c.lat != null ? `<button class="chip" data-pin="${c.id}">Sur la carte</button>` : ''}</li>`).join('')}</ul>
+  </div>`;
+}
+function gmapsLien(c) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.nom + ', ' + c.adresse)}`; }
+function popupHtml(c) { return `<strong style="font-family:var(--serif);font-size:1.15rem">${esc(c.nom)}</strong><br><span>${esc(c.metier)}</span><br><span style="color:#5C5A55">${esc(c.adresse)}</span><br><a href="#fiche-${c.slug}">Voir la fiche</a> · <a href="${gmapsLien(c)}" target="_blank" rel="noopener">Google Maps</a>`; }
+// Clé Google Maps (facultative). Vide : fond de carte OpenStreetMap. Remplie : vraie carte Google.
+const GMAPS_KEY = '';
+let carte = null;
+function initCarte() {
+  const el = document.getElementById('carte'); if (!el) return;
   const pts = publies().filter((c) => c.lat != null);
   const sel = pts.find((c) => c.id === UI.pin);
-  return `<div class="wrap page">
-    <div><p class="eyebrow">Le plan</p><h1>Tout est à deux pas.</h1><p class="lead" style="margin-top:8px">Les commerces adhérents autour de l'avenue des Mimosas. Touchez un repère.</p></div>
-    <svg class="plan-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Plan simplifié du centre-ville de Balma">
-      <path d="M0 ${y(43.60925)} L${W} ${y(43.60945)}" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
-      <path d="M0 ${y(43.60925)} L${W} ${y(43.60945)}" stroke="#F1D9A0" stroke-width="10"/>
-      <path d="M${x(1.4925)} ${y(43.6086)} L${x(1.4985)} ${y(43.6100)}" stroke="#FFFFFF" stroke-width="10"/>
-      <path d="M${x(1.4952)} 0 L${x(1.4946)} ${H}" stroke="#FFFFFF" stroke-width="8"/>
-      <path d="M${x(1.4975)} 0 L${x(1.4970)} ${H}" stroke="#FFFFFF" stroke-width="6"/>
-      <rect x="${x(1.4945)}" y="${y(43.6104)}" width="34" height="22" rx="4" fill="#CFE0C9"/>
-      <text x="${x(1.4977)}" y="${y(43.60935) - 11}">Avenue des Mimosas</text>
-      <text x="${x(1.4928)}" y="${y(43.6087) + 16}">Av. de Toulouse</text>
-      <text x="${x(1.4946) + 2}" y="${y(43.6104) - 4}">Place de la Libération</text>
-      ${pts.map((c) => `<g class="pin ${UI.pin === c.id ? 'on' : ''}" data-pin="${c.id}" tabindex="0" role="button" aria-label="${esc(c.nom)}" transform="translate(${x(c.lng).toFixed(1)} ${y(c.lat).toFixed(1)})"><path d="M0 0 C-11 -13 -11 -26 0 -26 C11 -26 11 -13 0 0Z" fill="#1F4D33" stroke="#F6F1E6" stroke-width="2"/><circle cx="0" cy="-17" r="4.5" fill="#F6F1E6"/></g>`).join('')}
-    </svg>
-    <p class="hint">Démo : plan simplifié. La version en ligne affiche la vraie carte OpenStreetMap.</p>
-    ${sel ? `<div class="card row between"><div><strong style="font-family:var(--serif);font-size:1.4rem">${esc(sel.nom)}</strong><p class="hint">${esc(sel.metier)} · ${esc(sel.adresse)}</p></div><a class="btn btn-vert btn-petit" href="#fiche-${sel.slug}">Voir la fiche</a></div>` : ''}
-    <h2>La liste</h2>
-    <ul class="liste">${publies().map((c) => `<li><div><a href="#fiche-${c.slug}" style="font-family:var(--serif);font-size:1.25rem;color:var(--encre);text-decoration:none">${esc(c.nom)}</a><p class="hint">${esc(c.metier)} · ${esc(c.adresse)}</p></div>${c.lat != null ? `<button class="chip" data-pin="${c.id}">Sur le plan</button>` : ''}</li>`).join('')}</ul>
-  </div>`;
+  if (GMAPS_KEY) return initGoogle(el, pts, sel);
+  if (!window.L) { el.innerHTML = '<p class="muted" style="padding:20px">Carte indisponible (pas de connexion).</p>'; return; }
+  if (carte) { carte.remove(); carte = null; }
+  carte = L.map(el, { scrollWheelZoom: false });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(carte);
+  const icone = L.divIcon({ className: 'eb-pin', iconSize: [34, 44], iconAnchor: [17, 43], popupAnchor: [0, -38],
+    html: '<svg viewBox="0 0 40 52" width="34" height="44" aria-hidden="true"><path d="M20 51s17-17.6 17-30A17 17 0 0 0 3 21c0 12.4 17 30 17 30z" fill="#1F4D33" stroke="#F6F1E6" stroke-width="2.5"/><path d="M10 18h20l-2.5-6h-15z" fill="#F6F1E6"/><path d="M13 18v8h14v-8" fill="none" stroke="#F6F1E6" stroke-width="2.5"/></svg>' });
+  const marqueurs = pts.map((c) => [c, L.marker([c.lat, c.lng], { icon: icone, title: c.nom, alt: c.nom }).addTo(carte).bindPopup(popupHtml(c))]);
+  if (sel) { carte.setView([sel.lat, sel.lng], 18); marqueurs.find(([c]) => c.id === sel.id)[1].openPopup(); }
+  else if (pts.length > 1) carte.fitBounds(L.latLngBounds(pts.map((c) => [c.lat, c.lng])).pad(0.6), { maxZoom: 18 });
+  else carte.setView([43.6092, 1.4950], 17);
+}
+function initGoogle(el, pts, sel) {
+  const go = () => {
+    const map = new google.maps.Map(el, { center: { lat: 43.6092, lng: 1.4950 }, zoom: 17, mapTypeControl: false, streetViewControl: false });
+    const info = new google.maps.InfoWindow(); const b = new google.maps.LatLngBounds();
+    pts.forEach((c) => { const m = new google.maps.Marker({ position: { lat: c.lat, lng: c.lng }, map, title: c.nom }); b.extend(m.getPosition());
+      m.addListener('click', () => { info.setContent(popupHtml(c)); info.open({ map, anchor: m }); });
+      if (sel && sel.id === c.id) { map.setCenter(m.getPosition()); map.setZoom(18); info.setContent(popupHtml(c)); info.open({ map, anchor: m }); } });
+    if (!sel && pts.length > 1) map.fitBounds(b, 60);
+  };
+  if (window.google && google.maps) return go();
+  window.__ebMap = go;
+  const s = document.createElement('script'); s.src = `https://maps.googleapis.com/maps/api/js?key=${GMAPS_KEY}&callback=__ebMap`; s.async = true; document.head.appendChild(s);
 }
 
 function connexion(titre, intro) {
@@ -874,6 +900,7 @@ function render(scroll) {
   const ps = [['', 'Visiteur'], ['habitant', 'Habitante (Julie)'], ['commercant', 'Commerçante (Camille)'], ['bureau', 'Bureau']];
   document.getElementById('demo').innerHTML = `<b>Démo</b>${ps.map(([k, t]) => `<button data-persona="${k}" aria-pressed="${(S.moi || '') === k}">${t}</button>`).join('')}<button data-act="reset">↺ Réinitialiser</button>`;
   const m = document.getElementById('msgs'); if (m) m.scrollTop = m.scrollHeight;
+  if (h === 'plan') initCarte(); else if (carte) { carte.remove(); carte = null; }
   if (scroll) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', () => { UI.menu = UI.confirm = null; UI.sugg = []; UI.evForm = UI.bureauEv = false; if (route() !== 'referencement') { UI.etape = 0; } render(true); });
@@ -974,7 +1001,7 @@ document.addEventListener('click', (e) => {
   if (d.act === 'ev-annuler') { UI.evForm = UI.bureauEv = false; return render(); }
   if (d.cat !== undefined && t.classList.contains('chip')) { UI.cat = d.cat; return render(); }
   if (d.quand !== undefined) { UI.quand = d.quand; if (t.tagName === 'BUTTON') return render(); return; }
-  if (d.pin) { UI.pin = d.pin; if (t.tagName === 'BUTTON') window.scrollTo({ top: 0, behavior: 'smooth' }); return render(); }
+  if (d.pin) { UI.pin = d.pin; render(); document.getElementById('carte').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (d.track) { const c = S.commerces.find((x) => x.slug === route().slice(6)); compter(c, d.track); return; }
   if (d.edit) { UI.wizardId = d.edit; UI.etape = 0; location.hash = 'referencement'; return; }
   if (d.step !== undefined) { UI.etape = +d.step; UI.sugg = []; return render(true); }
