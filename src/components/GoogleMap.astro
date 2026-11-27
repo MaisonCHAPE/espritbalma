@@ -1,0 +1,59 @@
+---
+import { gmapsEmbed as embedUrl } from '../lib/format';
+// Carte Google Maps intégrée, chargée seulement après un clic (Google dépose des cookies :
+// la CNIL demande l'accord préalable). Une fois accepté, la carte s'affiche directement.
+interface Props { query: string; titre: string; zoom?: number; hauteur?: string; id?: string }
+const { query, titre, zoom = 17, hauteur = 'min(60vh, 480px)', id = 'gmap' } = Astro.props;
+const src = embedUrl(query, zoom);
+---
+<div class="gmap" id={id} data-src={src} data-zoom={zoom} style={`height:${hauteur}`}>
+  <div class="gmap-voile">
+    <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10zM12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    <p class="gmap-t">{titre}</p>
+    <button type="button" class="btn btn-vert gmap-btn">Afficher la carte Google Maps</button>
+    <p class="gmap-note">En affichant la carte, vous acceptez que Google dépose des cookies. <a href="/confidentialite#cartes">En savoir plus</a></p>
+  </div>
+</div>
+
+<script>
+  const CLE = 'eb-gmaps';
+  const ok = () => { try { return localStorage.getItem(CLE) === '1'; } catch { return false; } };
+  function charger(box: HTMLElement) {
+    if (box.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = box.dataset.src!;
+    f.title = 'Carte Google Maps';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.allowFullscreen = true;
+    box.appendChild(f);
+    box.classList.add('on');
+  }
+  document.querySelectorAll<HTMLElement>('.gmap').forEach((box) => {
+    if (ok()) charger(box);
+    box.querySelector('.gmap-btn')?.addEventListener('click', () => {
+      try { localStorage.setItem(CLE, '1'); } catch {}
+      document.querySelectorAll<HTMLElement>('.gmap').forEach(charger);
+    });
+  });
+  // Changer le lieu affiché (boutons du plan)
+  window.addEventListener('eb:gmap', (e) => {
+    const { id, src } = (e as CustomEvent).detail;
+    const box = document.getElementById(id);
+    if (!box) return;
+    box.dataset.src = src;
+    const f = box.querySelector('iframe');
+    if (f) f.src = src;
+    else { try { localStorage.setItem(CLE, '1'); } catch {} charger(box); }
+  });
+</script>
+
+<style>
+  .gmap { position: relative; width: 100%; border-radius: 22px; overflow: hidden; border: 1.5px solid #E4DCCB; background: #E9E3D3; }
+  .gmap :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .gmap.on .gmap-voile { display: none; }
+  .gmap-voile { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px; text-align: center; color: var(--vert);
+    background: repeating-linear-gradient(90deg, rgba(31,77,51,.05) 0 44px, transparent 44px 88px), #EFE8D8; }
+  .gmap-t { font-family: var(--serif); font-size: 1.4rem; color: var(--encre); max-width: 26ch; }
+  .gmap-note { font-size: .82rem; color: var(--gris); max-width: 34ch; }
+</style>

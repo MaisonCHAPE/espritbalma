@@ -183,6 +183,7 @@ function EtapeCommerce({ f, maj }: { f: Fiche; maj: (k: string, v: any) => void 
         </select>
       </label>
       <Champ label="Votre métier" v={f.metier} on={(v) => maj('metier', v)} max={80} ph="Ex. : boulangerie, fleuriste, opticien" />
+      <Champ label="Qui accueille les clients ? (prénoms)" v={f.equipe} on={(v) => maj('equipe', v)} max={120} ph="Ex. : Yves et Anaïs" />
       <label class="field">
         <span>Présentation</span>
         <textarea maxLength={600} value={f.description || ''} placeholder="En 2 ou 3 phrases : ce que vous faites, ce qui vous rend unique, pourquoi on revient."

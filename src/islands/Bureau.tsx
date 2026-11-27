@@ -105,6 +105,7 @@ function DetailFiche({ f, recharger }: { f: any; recharger: () => void }) {
       {f.photos?.length > 0 && <div class="bur-photos">{f.photos.map((p: string) => <a href={photoUrl(p)} target="_blank"><img src={photoUrl(p)} alt="" /></a>)}</div>}
       <dl class="bur-dl">
         <dt>Catégorie</dt><dd>{f.categorie || '—'} · {f.metier || '—'}</dd>
+        <dt>Équipe</dt><dd>{f.equipe || '—'}</dd>
         <dt>Adresse</dt><dd>{f.adresse || '—'} {f.lat != null ? '✓ localisée' : '⚠ non localisée'}</dd>
         <dt>Téléphone</dt><dd>{f.telephone || '—'}</dd>
         <dt>E-mail</dt><dd>{f.email || '—'}</dd>

@@ -28,6 +28,7 @@ export interface Commerce {
   apple_business?: string;
   whatsapp?: string;
   photos: string[];
+  equipe?: string;
   exemple?: boolean;
 }
 
@@ -60,7 +61,10 @@ function fromJsonCommerce(c: any): Commerce {
     site: c.site || '',
     instagram: c.instagram || '',
     google_business: c.google || '',
-    photos: c.photo ? [c.photo] : [],
+    email: c.email || '',
+    facebook: c.facebook || '',
+    equipe: c.equipe || '',
+    photos: c.photos || (c.photo ? [c.photo] : []),
     exemple: !!c.exemple,
   };
 }

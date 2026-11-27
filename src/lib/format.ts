@@ -119,3 +119,11 @@ export function completude(c: any): { pct: number; manque: string[] } {
   const ok = champs.filter(([, v]) => v).length;
   return { pct: Math.round((ok / champs.length) * 100), manque: champs.filter(([, v]) => !v).map(([k]) => k) };
 }
+
+/** Adresse d'intégration Google Maps (sans clé) pour une recherche de lieu. */
+export function gmapsEmbed(q: string, z = 17) {
+  return `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${encodeURIComponent(q.replace(/!/g, '')).replace(/%20/g, '+')}!6i${z}!3m1!1sfr!5m1!1sfr`;
+}
+export function gmapsLien(q: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}

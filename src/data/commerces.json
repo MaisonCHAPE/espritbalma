@@ -4,19 +4,91 @@
     "nom": "Cave Cépages",
     "categorie": "Bouche",
     "metier": "Caviste",
+    "equipe": "Thibaud et Erwan",
     "adresse": "8 avenue de Toulouse, 31130 Balma",
     "lat": 43.60953,
     "lng": 1.49428,
-    "description": "Cave à vins d'Occitanie, dégustations et conseils, coffrets cadeaux.",
+    "description": "La cave et l'atelier de la Maison CHAPE : les vins d'Occitanie en direct de l'atelier. Poussez la porte, on vous fait goûter. Réservez en ligne, c'est prêt en 2 heures.",
     "services": [
-      "Dégustations",
-      "Coffrets cadeaux",
-      "Retrait de commande"
+      "Dégustation offerte sans rendez-vous",
+      "Click & collect prêt en 2 h",
+      "Soirées Cépages le 3e jeudi du mois",
+      "Atelier assemblage",
+      "Cuvées sur mesure"
     ],
-    "telephone": "",
-    "site": "https://maisonchape.fr",
-    "instagram": "",
-    "google": "",
+    "horaires": "Mardi – samedi : 10h – 19h30\nFermé le dimanche et le lundi",
+    "telephone": "06 52 26 29 76",
+    "site": "https://www.cavecepages.fr",
+    "instagram": "@cepages_",
+    "google": "https://www.google.com/maps/search/?api=1&query=Cave%20C%C3%A9pages%2C%208%20avenue%20de%20Toulouse%2C%2031130%20Balma",
+    "photos": [
+      "/img/commerces/cave-cepages/1.webp"
+    ],
+    "exemple": false
+  },
+  {
+    "slug": "yves-jehanne",
+    "nom": "Yves Jehanne",
+    "categorie": "Bouche",
+    "metier": "Pâtisserie, boulangerie",
+    "equipe": "Yves et Anaïs",
+    "adresse": "10 avenue de Toulouse, 31130 Balma",
+    "lat": 43.60955,
+    "lng": 1.49441,
+    "description": "Chaque jour, une sélection de produits confectionnés sur place, de façon artisanale, avec des produits frais, de saison et au maximum en circuit court. Pains, viennoiseries, gâteaux, macarons, sandwichs et jus d'orange frais.",
+    "services": [
+      "Gâteaux sur mesure",
+      "Pains et viennoiseries maison",
+      "Sandwichs",
+      "Ouvert le dimanche matin"
+    ],
+    "horaires": "Mardi – samedi : 7h – 20h\nDimanche : 7h – 13h\nFermé le lundi",
+    "telephone": "05 61 24 22 11",
+    "email": "contact@yvesjehanne.fr",
+    "site": "https://www.yvesjehanne.fr",
+    "instagram": "@yvesjehanne",
+    "facebook": "https://www.facebook.com/Yves-Jehanne-P%C3%A2tisserie-Boulangerie-106141228888577",
+    "google": "https://www.google.com/maps/search/?api=1&query=Yves%20Jehanne%20P%C3%A2tisserie%20Boulangerie%2C%2010%20avenue%20de%20Toulouse%2C%2031130%20Balma",
+    "photos": [
+      "/img/commerces/yves-jehanne/1.webp",
+      "/img/commerces/yves-jehanne/2.webp",
+      "/img/commerces/yves-jehanne/3.webp",
+      "/img/commerces/yves-jehanne/4.webp",
+      "/img/commerces/yves-jehanne/5.webp"
+    ],
+    "exemple": false
+  },
+  {
+    "slug": "la-maison-des-lunetiers",
+    "nom": "La Maison des Lunetiers",
+    "categorie": "Santé & bien-être",
+    "metier": "Opticiennes-optométristes",
+    "equipe": "Alizé et Julie",
+    "adresse": "21 rue des Œillets, 31130 Balma",
+    "lat": 43.60884,
+    "lng": 1.49474,
+    "description": "Un lieu chaleureux et lumineux au cœur de Balma. Lunettes de vue et solaires qui mettent à l'honneur le savoir-faire français et européen, avec des produits de qualité, responsables et tendance. Examens de la vue et adaptation en lentilles de contact, en magasin ou à domicile.",
+    "services": [
+      "Examen de la vue",
+      "Adaptation en lentilles de contact",
+      "Visite à domicile, en entreprise ou en EHPAD",
+      "Créateurs français et européens",
+      "Cours particuliers BTS Opticien"
+    ],
+    "horaires": "Lundi : 14h30 – 19h\nMardi – vendredi : 9h30 – 13h / 14h30 – 19h\nSamedi : 9h30 – 13h / 14h30 – 18h\nFermé le dimanche",
+    "telephone": "05 61 13 65 34",
+    "email": "lamaisondeslunetiers@gmail.com",
+    "site": "https://lamaisondeslunetiers.fr",
+    "instagram": "@lamaisondeslunetiers",
+    "facebook": "https://www.facebook.com/lamaisondeslunetiers/",
+    "google": "https://www.google.com/maps/search/?api=1&query=La%20Maison%20des%20Lunetiers%2C%2021%20rue%20des%20%C5%92illets%2C%2031130%20Balma",
+    "photos": [
+      "/img/commerces/la-maison-des-lunetiers/1.webp",
+      "/img/commerces/la-maison-des-lunetiers/2.webp",
+      "/img/commerces/la-maison-des-lunetiers/3.webp",
+      "/img/commerces/la-maison-des-lunetiers/4.webp",
+      "/img/commerces/la-maison-des-lunetiers/5.webp"
+    ],
     "exemple": false
   }
 ]

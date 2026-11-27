@@ -76,6 +76,7 @@ create table public.commerces (
   nom text not null default '' check (char_length(nom) <= 80),
   categorie text,
   metier text check (char_length(metier) <= 80),
+  equipe text check (char_length(equipe) <= 120),
   description text check (char_length(description) <= 600),
   services text[] not null default '{}',
   horaires text check (char_length(horaires) <= 400),
@@ -206,7 +207,7 @@ create trigger commerces_set_role_trg after insert on public.commerces
 
 -- Vue publique : uniquement les fiches publiées, uniquement les colonnes publiques
 create view public.commerces_publics as
-  select id, slug, nom, categorie, metier, description, services, horaires,
+  select id, slug, nom, categorie, metier, equipe, description, services, horaires,
          adresse, code_postal, ville, lat, lng, telephone, email, site,
          instagram, facebook, tiktok, linkedin, google_business, apple_business, whatsapp,
          photos, publiee_le, updated_at

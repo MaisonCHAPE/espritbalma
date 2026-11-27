@@ -1,35 +1,38 @@
 ---
 export const prerender = false;
 import Base from '../layouts/Base.astro';
-import Carte from '../islands/Carte';
+import GoogleMap from '../components/GoogleMap.astro';
 import { getCommerces } from '../lib/data';
+import { gmapsEmbed, gmapsLien } from '../lib/format';
 
 const commerces = await getCommerces();
-const points = commerces
-  .filter((c) => c.lat != null && c.lng != null)
-  .map((c) => ({ slug: c.slug, nom: c.nom, metier: c.metier, adresse: c.adresse, lat: c.lat!, lng: c.lng! }));
+const CENTRE = 'Avenue des Mimosas, 31130 Balma';
+const lieux = commerces.map((c) => ({ ...c, q: `${c.nom}, ${c.adresse}` }));
 ---
-<Base title="Le plan" description="Le plan des commerces adhérents Esprit Balma au centre-ville de Balma.">
+<Base title="Le plan" description="Le plan des commerces du centre-ville de Balma sur Google Maps : avenue des Mimosas, avenue de Toulouse, rue des Œillets.">
   <section class="section plan">
     <div class="wrap">
       <p class="eyebrow">Le plan</p>
       <h1>Tout est à deux pas.</h1>
-      <p class="lead" style="margin-top:14px">Les commerces adhérents autour de l'avenue des Mimosas. Touchez un repère pour la fiche.</p>
+      <p class="lead" style="margin-top:14px">Les commerces du centre-ville, autour de l'avenue des Mimosas. Choisissez un commerce pour le voir sur la carte.</p>
     </div>
     <div class="wrap carte-wrap">
-      <Carte client:only="preact" points={points} />
-      {points.length === 0 && <p class="sans-points">Les commerces apparaîtront sur le plan dès que leur fiche sera validée.</p>}
+      <div class="chips" role="group" aria-label="Lieu affiché sur la carte">
+        <button class="chip" type="button" data-src={gmapsEmbed(CENTRE, 17)} aria-pressed="true">Le centre-ville</button>
+        {lieux.map((c) => <button class="chip" type="button" data-src={gmapsEmbed(c.q, 18)} aria-pressed="false">{c.nom}</button>)}
+      </div>
+      <GoogleMap id="plan-map" query={CENTRE} titre="Le centre-ville de Balma sur Google Maps" hauteur="min(62vh, 560px)" />
     </div>
     <div class="wrap">
       <h2 class="h-liste">La liste</h2>
       <ul class="liste">
-        {commerces.map((c) => (
+        {lieux.map((c) => (
           <li>
             <div>
               <a class="nom" href={`/commerces/${c.slug}`}>{c.nom}</a>
               <p>{c.metier} · {c.adresse}</p>
             </div>
-            {c.lat != null && <button type="button" class="chip voir" data-slug={c.slug}>Sur le plan</button>}
+            <a class="chip" href={gmapsLien(c.q)} target="_blank" rel="noopener">Itinéraire</a>
           </li>
         ))}
       </ul>
@@ -37,21 +40,21 @@ const points = commerces
   </section>
 </Base>
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.voir').forEach((b) =>
-    b.addEventListener('click', () => window.dispatchEvent(new CustomEvent('eb:focus', { detail: b.dataset.slug }))),
-  );
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.carte-wrap .chip')];
+  chips.forEach((b) => b.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    window.dispatchEvent(new CustomEvent('eb:gmap', { detail: { id: 'plan-map', src: b.dataset.src } }));
+  }));
 </script>
 <style>
   .plan { padding-top: 40px; }
-  .carte-wrap { margin-top: 24px; position: relative; }
-  .carte-wrap :global(.eb-map) { height: min(62vh, 560px); border-radius: 24px; overflow: hidden; border: 1.5px solid #E4DCCB; background: #E9E3D3; z-index: 0; }
-  .carte-wrap :global(.eb-pin) { background: none; border: 0; }
-  .carte-wrap :global(.leaflet-popup-content) { font: 1rem var(--sans); line-height: 1.4; }
-  .sans-points { margin-top: 10px; color: var(--gris); }
+  .carte-wrap { margin-top: 24px; display: grid; gap: 12px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .chips .chip { flex: none; }
   .h-liste { font-size: 2rem; margin: 40px 0 16px; }
   .liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .liste li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--blanc); border-radius: 16px; padding: 16px 18px; }
   .liste .nom { font-family: var(--serif); font-size: 1.4rem; text-decoration: none; color: var(--encre); }
   .liste p { color: var(--gris); font-size: .92rem; }
-  .voir { flex: none; }
+  .liste .chip { flex: none; text-decoration: none; }
 </style>

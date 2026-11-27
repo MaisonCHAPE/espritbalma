@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import CommerceCard from '../../components/CommerceCard.astro';
 import { getCommerces } from '../../lib/data';
 import { CATEGORIES } from '../../lib/format';
+import site from '../../data/site.json';
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const commerces = await getCommerces();
@@ -16,6 +17,7 @@ const categories = [...CATEGORIES.filter((c) => presentes.has(c)), ...[...presen
       <p class="eyebrow">Annuaire</p>
       <h1>Les commerces</h1>
       <p class="lead" style="margin-top:14px">Tous les adhérents Esprit Balma, à deux pas de chez vous.</p>
+      {!site.fonctions.annuaire_complet && <p class="encours"><span class="hand">En cours de création</span> L'annuaire se construit en ce moment : les commerces du centre-ville arrivent dans les prochains jours.</p>}
 
       <div class="tools">
         <label class="search">
@@ -72,6 +74,8 @@ const categories = [...CATEGORIES.filter((c) => presentes.has(c)), ...[...presen
 </script>
 
 <style>
+  .encours { margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: var(--blanc); border-left: 5px solid var(--soleil); max-width: 62ch; }
+  .encours .hand { display: block; font-size: 1.4rem; color: var(--vert); }
   .tools { display: grid; gap: 14px; margin: 28px 0 24px; }
   .search input { width: 100%; min-height: 52px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #E4DCCB; background: var(--blanc); font: 1rem var(--sans); color: var(--encre); }
   .search input:focus { outline: 3px solid var(--soleil); border-color: var(--vert); }

@@ -13,6 +13,7 @@ const photo = c.photos?.[0];
     </div>
     <h3>{c.nom}</h3>
     <p class="cc-metier">{c.metier}</p>
+    {c.equipe && <p class="cc-equipe">{c.equipe}</p>}
     <p class="cc-adr">{c.adresse}</p>
     <span class="cc-go" aria-hidden="true">Voir la fiche →</span>
   </div>
@@ -27,6 +28,7 @@ const photo = c.photos?.[0];
   .cc-ex { font-size: .75rem; background: #F1EADB; padding: 2px 10px; border-radius: 999px; color: var(--gris); }
   .cc h3 { font-size: 1.6rem; margin-top: 6px; }
   .cc-metier { color: var(--gris); }
+  .cc-equipe { font-family: var(--main); font-weight: 700; font-size: 1.35rem; color: var(--vert); line-height: 1.1; }
   .cc-adr { font-size: .9rem; color: var(--gris); }
   .cc-go { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--vert); }
 </style>

@@ -70,7 +70,10 @@
   "fonctions": {
     "fidelite": false,
     "comptoir": true,
-    "espace_membre": false
+    "espace_membre": false,
+    "agenda_ouvert": false,
+    "adhesions_ouvertes": false,
+    "annuaire_complet": false
   },
   "helloasso_url": "",
   "adresse_siege": "",

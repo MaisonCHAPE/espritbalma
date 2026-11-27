@@ -8,7 +8,7 @@ import { getCommerces, getEvenements } from '../lib/data';
 import { fmtCreneau } from '../lib/format';
 
 const [commerces, agenda] = await Promise.all([getCommerces(), getEvenements()]);
-const prochain = agenda[0];
+const prochain = site.fonctions.agenda_ouvert ? agenda[0] : null;
 // Les fiches avec photo d'abord, puis un peu de hasard pour que chacun passe en vitrine
 const vitrine = [...commerces].sort((a, b) => (b.photos.length ? 1 : 0) - (a.photos.length ? 1 : 0) || Math.random() - 0.5).slice(0, 6);
 const tuiles = [
@@ -43,7 +43,8 @@ const tuiles = [
     </div>
   </section>
 
-  {prochain && <Scallop a="var(--vert)" b="var(--creme)" height={48} />}
+  <Scallop a="var(--vert)" b="var(--creme)" height={48} />
+  {!prochain && <section class="rdv"><div class="wrap rdv-in"><div><p class="eyebrow eyebrow-soleil">Agenda</p><h2>Les rendez-vous arrivent.</h2><p class="rdv-meta hand">Dans les prochains jours</p><p class="rdv-txt">Marché, animations, dégustations : l'agenda du centre-ville est en cours de création.</p></div></div></section>}
   {prochain && <section class="rdv">
     <div class="wrap rdv-in">
       <div>
@@ -59,7 +60,7 @@ const tuiles = [
   <section class="section">
     <div class="wrap">
       <div class="head">
-        <div><p class="eyebrow">Ils font le centre-ville</p><h2>Les commerces</h2></div>
+        <div><p class="eyebrow">Ils font le centre-ville</p><h2>Les commerces</h2>{!site.fonctions.annuaire_complet && <p class="muted" style="margin-top:8px">L'annuaire est en cours de création : d'autres commerces arrivent très vite.</p>}</div>
         <a href="/commerces" class="btn btn-ligne">Voir tous les commerces</a>
       </div>
       {vitrine.length > 0 ? (

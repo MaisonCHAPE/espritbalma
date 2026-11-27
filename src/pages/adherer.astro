@@ -9,8 +9,9 @@ const corps = encodeURIComponent("Bonjour,\n\nJe souhaite adhérer à Esprit Bal
     <div class="wrap">
       <p class="hand intro-hand">Commerçant à Balma ?</p>
       <h1>Rejoignez<br />le collectif.</h1>
-      <p class="lead" style="margin-top:14px">Seul, on se débrouille. Ensemble, on fait venir du monde. Deux formules, selon votre envie de vous impliquer.</p>
+      <p class="lead" style="margin-top:14px">Seul, on se débrouille. Ensemble, on fait venir du monde.</p>
 
+      {site.fonctions.adhesions_ouvertes ? (<>
       <div class="grid grid-2 formules">
         {site.formules.map((f, i) => (
           <article class={`card formule ${i === 1 ? 'actif' : ''}`}>
@@ -36,10 +37,23 @@ const corps = encodeURIComponent("Bonjour,\n\nJe souhaite adhérer à Esprit Bal
           {site.fonctions.espace_membre && <a class="btn btn-ligne" href="/espace/fiche">Référencer mon commerce</a>}
         </div>
       </div>
+      </>) : (
+      <div class="card bientot">
+        <p class="hand bientot-h">En cours de création</p>
+        <h2>Les adhésions ouvrent très bientôt.</h2>
+        <p>Formules, cotisation, inscription en ligne : on finalise tout avec le bureau. Les adhésions ouvrent dans les prochains jours.</p>
+        <p>Commerçant du centre-ville et envie d'en être ? Écrivez-nous : <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      )}
     </div>
   </section>
 </Base>
 <style>
+  .bientot { margin-top: 32px; display: grid; gap: 10px; justify-items: start; background: var(--vert); color: var(--creme); padding: 32px 24px; }
+  .bientot h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+  .bientot p { opacity: .92; max-width: 52ch; }
+  .bientot .bientot-h { font-size: 1.7rem; color: var(--soleil); opacity: 1; transform: rotate(-2deg); }
+  .bientot a { color: var(--soleil); }
   .intro-hand { font-size: 1.8rem; color: var(--vert); }
   .formules { margin-top: 36px; }
   .formule h2 { font-size: 2rem; }

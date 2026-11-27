@@ -3,6 +3,7 @@ export const prerender = false;
 import Base from '../../layouts/Base.astro';
 import { getCommerce } from '../../lib/data';
 import { actionsCommerce } from '../../lib/format';
+import GoogleMap from '../../components/GoogleMap.astro';
 import site from '../../data/site.json';
 
 const { slug = '' } = Astro.params;
@@ -51,6 +52,7 @@ const ld = {
       <div class="info">
         <p class="eyebrow">{c.categorie}{c.metier && ` · ${c.metier}`}</p>
         <h1>{c.nom}</h1>
+        {c.equipe && <p class="hand equipe">{c.equipe} vous accueillent.</p>}
         <p class="adr">{c.adresse}</p>
         {c.description && <p class="desc">{c.description}</p>}
 
@@ -77,6 +79,10 @@ const ld = {
             <ul class="services">{c.services.map((s) => <li>{s}</li>)}</ul>
           </div>
         )}
+        <div class="bloc">
+          <h2 class="h-small">Sur la carte</h2>
+          <div style="margin-top:12px"><GoogleMap id="fiche-map" query={`${c.nom}, ${c.adresse}`} titre={`${c.nom} sur Google Maps`} zoom={18} hauteur="320px" /></div>
+        </div>
         <p class="membre"><img src="/logo/esprit-balma_symbole-auvent_couleur.svg" alt="" width="44" height="24" /> Commerce adhérent Esprit Balma</p>
         {c.exemple && <p class="note">Fiche d'exemple : elle sera remplacée par un vrai commerce adhérent.</p>}
       </div>
@@ -116,6 +122,7 @@ const ld = {
   .vignettes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
   .vignettes img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; width: 100%; }
   .info h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin-top: 8px; }
+  .equipe { font-size: 1.7rem; color: var(--vert); margin-top: 6px; transform: rotate(-1.5deg); transform-origin: left; }
   .adr { color: var(--gris); margin-top: 10px; }
   .desc { font-size: 1.15rem; margin-top: 16px; max-width: 46ch; white-space: pre-line; }
   .actions { margin-top: 24px; display: grid; gap: 10px; }
