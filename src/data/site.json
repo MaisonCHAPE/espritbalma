@@ -69,8 +69,11 @@
   ],
   "fonctions": {
     "fidelite": false,
-    "comptoir": true
+    "comptoir": true,
+    "espace_membre": false
   },
   "helloasso_url": "",
-  "adresse_siege": ""
+  "adresse_siege": "",
+  "rna": "",
+  "directeur_publication": ""
 }

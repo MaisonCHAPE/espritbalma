@@ -2,25 +2,15 @@
   {
     "titre": "Les Mimosas en fête",
     "date": "",
-    "horaires": "[Horaires]",
     "lieu": "Avenue des Mimosas",
-    "texte": "Les commerçants sortent sur l'avenue : stands, dégustations, jeux pour les enfants, musique. Événement d'exemple : date à confirmer.",
-    "categorie": "Animation"
+    "categorie": "Animation",
+    "texte": "Les commerçants sortent sur l'avenue : stands, dégustations, jeux pour les enfants, musique. Date à confirmer."
   },
   {
     "titre": "Le centre-ville sort dehors",
     "date": "",
-    "horaires": "[Horaires]",
     "lieu": "Centre-ville de Balma",
-    "texte": "Animations, dégustations et bons plans chez les commerçants. Événement d'exemple : date à confirmer.",
-    "categorie": "Animation"
-  },
-  {
-    "titre": "Rencontre des adhérents",
-    "date": "",
-    "horaires": "[Horaires]",
-    "lieu": "[Lieu]",
-    "texte": "Le rendez-vous des commerçants : actus de l'asso, projets, entraide. Événement d'exemple : date à confirmer.",
-    "categorie": "Adhérents"
+    "categorie": "Animation",
+    "texte": "Animations, dégustations et bons plans chez vos commerçants, toute la journée. Date à confirmer."
   }
 ]

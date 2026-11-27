@@ -1,4 +1,5 @@
 ---
+import site from '../data/site.json';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { href: '/commerces', label: 'Les commerces' },
@@ -15,7 +16,7 @@ const links = [
     </a>
     <nav aria-label="Navigation principale" class="hdr-nav">
       {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>)}
-      <a href="/compte" aria-current={path.startsWith('/compte') ? 'page' : undefined}>Mon compte</a>
+      {site.fonctions.espace_membre && <a href="/compte" aria-current={path.startsWith('/compte') ? 'page' : undefined}>Mon compte</a>}
       <a href="/adherer" class="btn btn-vert hdr-cta">Adhérer</a>
     </nav>
   </div>

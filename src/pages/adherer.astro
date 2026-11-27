@@ -28,12 +28,12 @@ const corps = encodeURIComponent("Bonjour,\n\nJe souhaite adhérer à Esprit Bal
       </div>
       <div class="card demande">
         <h2>On en parle ?</h2>
-        <p>Trois étapes : vous réglez la cotisation, vous référencez votre commerce depuis votre téléphone, le bureau valide et votre fiche passe en ligne.</p>
+        <p>Écrivez-nous avec le nom de votre commerce : un membre du bureau passe vous voir, et votre fiche rejoint l'annuaire.</p>
         <div class="row">
           {site.helloasso_url
             ? <a class="btn btn-vert" href={site.helloasso_url} target="_blank" rel="noopener">Adhérer en ligne (HelloAsso)</a>
             : <a class="btn btn-vert" href={`mailto:${site.email}?subject=${sujet}&body=${corps}`}>Demander mon adhésion</a>}
-          <a class="btn btn-ligne" href="/espace/fiche">Référencer mon commerce</a>
+          {site.fonctions.espace_membre && <a class="btn btn-ligne" href="/espace/fiche">Référencer mon commerce</a>}
         </div>
       </div>
     </div>
